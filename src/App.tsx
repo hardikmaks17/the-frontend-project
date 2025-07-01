@@ -1,4 +1,5 @@
 import { Button } from "antd";
+import "./assets/main.scss";
 
 const App = () => (
   <div className="App">
