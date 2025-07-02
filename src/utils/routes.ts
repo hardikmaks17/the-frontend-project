@@ -1,5 +1,5 @@
 export enum RoutePaths {
-  INDEX = "",
+  INDEX = "/",
   FOURZEROFOUR = "*",
   UNAUTHORIZED = "/unauthorized",
   DASHBOARD = "/dashboard",

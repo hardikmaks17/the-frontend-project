@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Layout, Menu } from "antd";
+import { Divider, Flex, Image, Layout, Menu } from "antd";
+import { Link } from "react-router-dom";
 
 // Types
 import type { MenuProps } from "antd";
@@ -10,6 +11,9 @@ import {
   PieChartOutlined,
   TeamOutlined,
 } from "@ant-design/icons";
+
+// Utils
+import { RoutePaths } from "@utils/routes";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -45,7 +49,24 @@ const MainSider = () => {
       collapsed={collapsed}
       onCollapse={(value) => setCollapsed(value)}
     >
-      <div className="demo-logo-vertical" />
+      <Layout.Header style={{ padding: 0 }}>
+        <Flex justify="center">
+          <Link to={RoutePaths.INDEX}>
+            <Image
+              src={
+                collapsed
+                  ? "/assets/favicon/favicon.svg"
+                  : "/assets/brand-kit/noBgWhite.png"
+              }
+              alt="logo"
+              preview={false}
+              style={{ padding: 4, borderRadius: 12 }}
+              {...(collapsed && { width: 40, height: 40 })}
+            />
+          </Link>
+        </Flex>
+      </Layout.Header>
+      <Divider style={{ backgroundColor: "white", marginBlock: "0 8px" }} />
       <Menu
         theme="dark"
         defaultSelectedKeys={["1"]}

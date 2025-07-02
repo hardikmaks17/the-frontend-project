@@ -1,4 +1,4 @@
-import { theme, Layout, Breadcrumb } from "antd";
+import { theme, Layout, Breadcrumb, Divider } from "antd";
 import { Outlet } from "react-router-dom";
 
 // Types
@@ -22,7 +22,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
       <MainSider />
       <Layout>
         <MainHeader />
-        <Layout.Content style={{ margin: "0 16px" }}>
+        <Layout.Content style={{ margin: "0 16px 16px" }}>
           <Breadcrumb
             style={{ margin: "16px 0" }}
             items={[{ title: "Settings" }, { title: "Profile" }]}
@@ -38,6 +38,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
             {children || <Outlet />}
           </div>
         </Layout.Content>
+        <Divider style={{ marginBlock: 0 }} />
         <MainFooter />
       </Layout>
     </Layout>
