@@ -7,7 +7,15 @@
   "compilerOptions": {
     "baseUrl": "src",
     "paths": {
-      "@assets/*": ["assets/*"]
+      "@types/*": ["types/*"],
+      "@assets/*": ["assets/*"],
+      "@guards/*": ["guards/*"],
+      "@layouts/*": ["layouts/*"],
+      "@routes/*": ["routes/*"],
+      "@hooks/*": ["hooks/*"],
+      "@pages/*": ["pages/*"],
+      "@components/*": ["components/*"],
+      "@utils/*": ["utils/*"]
     }
   }
 }

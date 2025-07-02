@@ -1,10 +1,16 @@
-import { Button } from "antd";
+import { BrowserRouter } from "react-router-dom";
+
+// Utils
+import { AppRoutes } from "@routes/AppRoutes";
+import { routes } from "@routes/config";
+
+// Assets
 import "@assets/main.scss";
 
 const App = () => (
-  <div className="App">
-    <Button type="primary">Button</Button>
-  </div>
+  <BrowserRouter>
+    <AppRoutes routes={routes} />
+  </BrowserRouter>
 );
 
 export default App;
