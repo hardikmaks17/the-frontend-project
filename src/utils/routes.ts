@@ -9,6 +9,7 @@ export enum RoutePaths {
   RESET_PASSWORD = "/reset-password/:token",
   SETTINGS = "/settings",
   SETTINGS_PROFILE = "/settings/profile",
+  QUOTES = "/quotes",
 }
 
 export enum RouteTitles {
@@ -22,6 +23,7 @@ export enum RouteTitles {
   RESET_PASSWORD = "Reset Password",
   SETTINGS = "Settings",
   SETTINGS_PROFILE = "Profile Settings",
+  QUOTES = "Quotes",
 }
 
 export const AppRoutes = {
@@ -52,5 +54,9 @@ export const AppRoutes = {
   SETTINGS_PROFILE: {
     path: RoutePaths.SETTINGS_PROFILE,
     title: RouteTitles.SETTINGS_PROFILE,
+  },
+  QUOTES: {
+    path: RoutePaths.QUOTES,
+    title: RouteTitles.QUOTES,
   },
 };

@@ -1,47 +1,40 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Divider, Flex, Image, Layout, Menu } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 // Types
 import type { MenuProps } from "antd";
 
 // Assets
-import {
-  DesktopOutlined,
-  PieChartOutlined,
-  TeamOutlined,
-} from "@ant-design/icons";
+import { DashboardOutlined } from "@ant-design/icons";
 
 // Utils
-import { RoutePaths } from "@utils/routes";
+import { AppRoutes } from "@utils/routes";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
-function getItem(
-  label: React.ReactNode,
-  key: React.Key,
-  icon?: React.ReactNode,
-  children?: MenuItem[],
-): MenuItem {
-  return {
-    key,
-    icon,
-    children,
-    label,
-  } as MenuItem;
-}
-
 const items: MenuItem[] = [
-  getItem("Option 1", "1", <PieChartOutlined />),
-  getItem("Option 2", "2", <DesktopOutlined />),
-  getItem("Option 3", "3", <TeamOutlined />, [
-    getItem("Sub Option 1", "sub1"),
-    getItem("Sub Option 2", "sub2"),
-  ]),
+  {
+    key: AppRoutes.QUOTES.path,
+    label: AppRoutes.QUOTES.title,
+    icon: <DashboardOutlined />,
+  },
 ];
 
 const MainSider = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
+
+  const onClick: MenuProps["onClick"] = (e) => {
+    navigate(e.key);
+  };
+
+  const getSelectedKey = () => {
+    const keys: string[] = [];
+    keys.push(location.pathname);
+    return keys;
+  };
 
   return (
     <Layout.Sider
@@ -51,7 +44,7 @@ const MainSider = () => {
     >
       <Layout.Header style={{ padding: 0 }}>
         <Flex justify="center">
-          <Link to={RoutePaths.INDEX}>
+          <Link to={AppRoutes.INDEX.path}>
             <Image
               src={
                 collapsed
@@ -69,9 +62,10 @@ const MainSider = () => {
       <Divider style={{ backgroundColor: "white", marginBlock: "0 8px" }} />
       <Menu
         theme="dark"
-        defaultSelectedKeys={["1"]}
         mode="inline"
         items={items}
+        onClick={onClick}
+        selectedKeys={getSelectedKey()}
       />
     </Layout.Sider>
   );

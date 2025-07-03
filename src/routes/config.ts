@@ -12,7 +12,9 @@ import {
   LandingPage,
   LoginPage,
   ProfileSettingsPage,
+  QuotesPage,
 } from "./lazyComponents";
+import AuthGuard from "@guards/AuthGuard";
 
 export const routes: IRouteConfig[] = [
   {
@@ -25,7 +27,6 @@ export const routes: IRouteConfig[] = [
     path: AppRoutes.INDEX.path,
     title: AppRoutes.INDEX.title,
     component: LandingPage,
-    layout: MainLayout,
     index: true,
   },
   {
@@ -33,13 +34,20 @@ export const routes: IRouteConfig[] = [
     title: AppRoutes.DASHBOARD.title,
     component: DashboardPage,
     layout: MainLayout,
-    guard: GuestGuard,
+    guard: AuthGuard,
   },
   {
     path: AppRoutes.SETTINGS_PROFILE.path,
     title: AppRoutes.SETTINGS_PROFILE.title,
     component: ProfileSettingsPage,
     layout: MainLayout,
-    guard: GuestGuard,
+    guard: AuthGuard,
+  },
+  {
+    path: AppRoutes.QUOTES.path,
+    title: AppRoutes.QUOTES.title,
+    component: QuotesPage,
+    layout: MainLayout,
+    guard: AuthGuard,
   },
 ];
