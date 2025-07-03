@@ -5,6 +5,7 @@ import type { TabsProps } from "antd";
 
 // Componets
 import GetAll from "./GetAll";
+import GetSingleQuote from "./GetSingleQuote";
 
 const Index = () => {
   const onChange = (key: string) => {
@@ -19,8 +20,8 @@ const Index = () => {
     },
     {
       key: "2",
-      label: "Tab 2",
-      children: "Content of Tab Pane 2",
+      label: "Get Single Quote",
+      children: <GetSingleQuote />,
     },
     {
       key: "3",
@@ -31,7 +32,7 @@ const Index = () => {
 
   return (
     <div>
-      <Tabs items={items} onChange={onChange} />
+      <Tabs defaultActiveKey="1" items={items} onChange={onChange} />
     </div>
   );
 };

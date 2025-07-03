@@ -30,7 +30,6 @@ const MainLayout = ({ children }: MainLayoutProps) => {
           <div
             style={{
               padding: 24,
-              minHeight: 360,
               background: colorBgContainer,
               borderRadius: borderRadiusLG,
             }}
