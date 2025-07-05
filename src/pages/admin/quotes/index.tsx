@@ -12,10 +12,6 @@ import GetSingleQuote from "./GetSingleQuote";
 import GetRandomQuote from "./GetRandomQuote";
 
 const Index = () => {
-  const onChange = (key: string) => {
-    console.log(key);
-  };
-
   const items: TabsProps["items"] = [
     {
       key: QUOTE_TABS.GET_ALL.key,
@@ -34,7 +30,7 @@ const Index = () => {
     },
   ];
 
-  return <Tabs items={items} onChange={onChange} />;
+  return <Tabs items={items} />;
 };
 
 export default Index;

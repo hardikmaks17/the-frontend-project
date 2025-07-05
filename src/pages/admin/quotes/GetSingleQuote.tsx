@@ -12,7 +12,7 @@ import {
 
 // Types
 import type { FormProps } from "antd";
-import type { IQuote } from "types/api/quotes";
+import type { IQuoteItem } from "types/api/quotes";
 
 // Apis
 import { getSingleQuote } from "@api/quotes";
@@ -27,11 +27,11 @@ type FieldType = {
 };
 
 const GetSingleQuote = () => {
-  const [quotesList, setQuotesList] = useState<IQuote[]>([]);
+  const [quotesList, setQuotesList] = useState<IQuoteItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [quoteID, setQuoteID] = useState<number>(1);
 
-  const fetchAllQuotes = async () => {
+  const fetchSingleQuote = async () => {
     try {
       const response = await getSingleQuote(quoteID);
       if (response.status === Status.Success) {
@@ -65,7 +65,7 @@ const GetSingleQuote = () => {
   };
 
   useEffect(() => {
-    fetchAllQuotes();
+    fetchSingleQuote();
   }, [quoteID]);
 
   return (
@@ -92,12 +92,12 @@ const GetSingleQuote = () => {
         </Form.Item>
       </Form>
       {loading ? (
-        <Skeleton loading={loading} active />
+        <Skeleton loading={loading} paragraph={{ rows: 1 }} active />
       ) : quotesList.length > 0 ? (
         <List
           size="large"
           dataSource={quotesList}
-          renderItem={(item: IQuote) => (
+          renderItem={(item: IQuoteItem) => (
             <List.Item key={item.id}>
               <List.Item.Meta
                 title={item.quote}

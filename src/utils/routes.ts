@@ -10,6 +10,7 @@ export enum RoutePaths {
   SETTINGS = "/admin/settings",
   SETTINGS_PROFILE = "/admin/settings/profile",
   QUOTES = "/admin/quotes",
+  TODOS = "/admin/todos",
 }
 
 export enum RouteTitles {
@@ -24,6 +25,7 @@ export enum RouteTitles {
   SETTINGS = "Settings",
   SETTINGS_PROFILE = "Profile Settings",
   QUOTES = "Quotes",
+  TODOS = "Todos",
 }
 
 export const AppRoutes = {
@@ -58,5 +60,9 @@ export const AppRoutes = {
   QUOTES: {
     path: RoutePaths.QUOTES,
     title: RouteTitles.QUOTES,
+  },
+  TODOS: {
+    path: RoutePaths.TODOS,
+    title: RouteTitles.TODOS,
   },
 };

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button, Empty, Flex, List, Skeleton } from "antd";
 
 // Types
-import type { IQuote } from "types/api/quotes";
+import type { IQuoteItem } from "types/api/quotes";
 
 // Apis
 import { getRandomQuote } from "@api/quotes";
@@ -12,7 +12,7 @@ import { Status } from "@utils/constants";
 import { noDataFound } from "@utils/helper";
 
 const GetRandomQuote = () => {
-  const [quotesList, setQuotesList] = useState<IQuote[]>([]);
+  const [quotesList, setQuotesList] = useState<IQuoteItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchRandomQuote = async () => {
@@ -52,7 +52,7 @@ const GetRandomQuote = () => {
         <List
           size="large"
           dataSource={quotesList}
-          renderItem={(item: IQuote) => (
+          renderItem={(item: IQuoteItem) => (
             <List.Item key={item.id}>
               <List.Item.Meta
                 title={item.quote}

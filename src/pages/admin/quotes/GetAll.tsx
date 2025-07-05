@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Empty, List, Skeleton } from "antd";
 
 // Types
-import type { IQuote } from "types/api/quotes";
+import type { IQuoteItem } from "types/api/quotes";
 
 // Apis
 import { getAllQuotes } from "@api/quotes";
@@ -12,7 +12,7 @@ import { Status } from "@utils/constants";
 import { noDataFound } from "@utils/helper";
 
 const GetAll = () => {
-  const [quotesList, setQuotesList] = useState<IQuote[]>([]);
+  const [quotesList, setQuotesList] = useState<IQuoteItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchAllQuotes = async () => {
@@ -47,7 +47,7 @@ const GetAll = () => {
               `${range[0]}-${range[1]} of ${total} items`,
           }}
           dataSource={quotesList}
-          renderItem={(item: IQuote) => (
+          renderItem={(item: IQuoteItem) => (
             <List.Item key={item.id}>
               <List.Item.Meta
                 title={item.quote}
