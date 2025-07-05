@@ -4,3 +4,5 @@ export interface ITodoItem {
   completed: boolean;
   userId: number;
 }
+
+export type ITodoUpdateItem = Pick<ITodoItem, "todo" | "completed">;
