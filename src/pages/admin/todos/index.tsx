@@ -9,6 +9,7 @@ import { TODOS_TABS } from "@utils/tabs";
 // Componets
 import GetAll from "./GetAll";
 import GetSingleTodo from "./GetSingleTodo";
+import GetTodoByUser from "./GetTodoByUser";
 import GetRandomTodo from "./GetRandomTodo";
 import LimitAndSkip from "./LimitAndSkip";
 
@@ -23,6 +24,11 @@ const Index = () => {
       key: TODOS_TABS.GET_SINGLE_TODO.key,
       label: TODOS_TABS.GET_SINGLE_TODO.label,
       children: <GetSingleTodo />,
+    },
+    {
+      key: TODOS_TABS.GET_TODO_BY_USER.key,
+      label: TODOS_TABS.GET_TODO_BY_USER.label,
+      children: <GetTodoByUser />,
     },
     {
       key: TODOS_TABS.GET_RANDOM_TODO.key,

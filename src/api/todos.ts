@@ -13,6 +13,9 @@ export const getSingleTodo = (id: number) => {
   return api.get(`${EndPoints.Todos}/${id}`);
 };
 
+export const getTodoByUser = (id: number) => {
+  return api.get(`${EndPoints.TodosUser}/${id}`);
+};
 export const getRandomTodo = () => {
   return api.get(EndPoints.TodosRandom);
 };
