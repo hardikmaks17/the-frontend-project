@@ -11,6 +11,7 @@ import GetAll from "./GetAll";
 import GetSingleTodo from "./GetSingleTodo";
 import GetTodoByUser from "./GetTodoByUser";
 import GetRandomTodo from "./GetRandomTodo";
+import PostTodo from "./PostTodo";
 import LimitAndSkip from "./LimitAndSkip";
 
 const Index = () => {
@@ -34,6 +35,11 @@ const Index = () => {
       key: TODOS_TABS.GET_RANDOM_TODO.key,
       label: TODOS_TABS.GET_RANDOM_TODO.label,
       children: <GetRandomTodo />,
+    },
+    {
+      key: TODOS_TABS.POST_TODO.key,
+      label: TODOS_TABS.POST_TODO.label,
+      children: <PostTodo />,
     },
     {
       key: TODOS_TABS.LIMIT_AND_SKIP.key,

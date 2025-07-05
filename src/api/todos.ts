@@ -1,5 +1,8 @@
 import axios from "axios";
 
+// Types
+import type { ITodoItem } from "types/api/todos";
+
 // Utils
 import { BASE_URL, EndPoints } from "@utils/endpoints";
 
@@ -16,8 +19,13 @@ export const getSingleTodo = (id: number) => {
 export const getTodoByUser = (id: number) => {
   return api.get(`${EndPoints.TodosUser}/${id}`);
 };
+
 export const getRandomTodo = () => {
   return api.get(EndPoints.TodosRandom);
+};
+
+export const postNewTodo = (data: ITodoItem) => {
+  return api.post(EndPoints.TodosAdd, data);
 };
 
 export const limitAndSkipTodo = (limit: number, skip: number) => {

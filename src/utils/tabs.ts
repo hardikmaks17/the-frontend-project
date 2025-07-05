@@ -9,5 +9,6 @@ export const TODOS_TABS = {
   GET_SINGLE_TODO: { key: "2", label: "Get Single Todo" },
   GET_TODO_BY_USER: { key: "3", label: "Get Todo by User" },
   GET_RANDOM_TODO: { key: "4", label: "Get Random Todo" },
-  LIMIT_AND_SKIP: { key: "5", label: "Custom Pagination" },
+  POST_TODO: { key: "5", label: "Post Todo" },
+  LIMIT_AND_SKIP: { key: "6", label: "Custom Pagination" },
 } as const;

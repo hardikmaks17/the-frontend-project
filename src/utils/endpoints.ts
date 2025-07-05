@@ -4,5 +4,6 @@ export enum EndPoints {
   QuotesRandom = "/quotes/random",
   Todos = "/todos",
   TodosUser = "/todos/user",
+  TodosAdd = "/todos/add",
   TodosRandom = "/todos/random",
 }
