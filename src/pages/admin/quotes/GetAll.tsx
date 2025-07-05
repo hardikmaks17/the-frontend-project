@@ -10,6 +10,7 @@ import { getAllQuotes } from "@api/quotes";
 // Utils
 import { Status } from "@utils/constants";
 import { noDataFound } from "@utils/helper";
+import { tableDefaultPageSize, tableShowTotal } from "@utils/table";
 
 const GetAll = () => {
   const [quotesList, setQuotesList] = useState<IQuoteItem[]>([]);
@@ -42,9 +43,8 @@ const GetAll = () => {
           size="large"
           pagination={{
             total: quotesList.length,
-            defaultPageSize: 5,
-            showTotal: (total, range) =>
-              `${range[0]}-${range[1]} of ${total} items`,
+            showTotal: tableShowTotal,
+            defaultPageSize: tableDefaultPageSize,
           }}
           dataSource={quotesList}
           renderItem={(item: IQuoteItem) => (

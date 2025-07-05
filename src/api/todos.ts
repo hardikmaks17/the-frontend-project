@@ -16,3 +16,7 @@ export const getSingleTodo = (id: number) => {
 export const getRandomTodo = () => {
   return api.get(EndPoints.TodosRandom);
 };
+
+export const limitAndSkipTodo = (limit: number, skip: number) => {
+  return api.get(`${EndPoints.Todos}?limit=${limit}&skip=${skip}`);
+};

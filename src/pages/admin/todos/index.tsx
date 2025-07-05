@@ -10,6 +10,7 @@ import { TODOS_TABS } from "@utils/tabs";
 import GetAll from "./GetAll";
 import GetSingleTodo from "./GetSingleTodo";
 import GetRandomTodo from "./GetRandomTodo";
+import LimitAndSkip from "./LimitAndSkip";
 
 const Index = () => {
   const items: TabsProps["items"] = [
@@ -27,6 +28,11 @@ const Index = () => {
       key: TODOS_TABS.GET_RANDOM_TODO.key,
       label: TODOS_TABS.GET_RANDOM_TODO.label,
       children: <GetRandomTodo />,
+    },
+    {
+      key: TODOS_TABS.LIMIT_AND_SKIP.key,
+      label: TODOS_TABS.LIMIT_AND_SKIP.label,
+      children: <LimitAndSkip />,
     },
   ];
 

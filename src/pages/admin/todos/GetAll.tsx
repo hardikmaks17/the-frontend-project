@@ -10,12 +10,13 @@ import { getAllTodos } from "@api/todos";
 // Utils
 import { Status } from "@utils/constants";
 import { noDataFound } from "@utils/helper";
+import { tableDefaultPageSize, tableShowTotal } from "@utils/table";
 
 // Components
 import TodoStatusIcon from "@components/utils/TodoStatusIcon";
 
 const GetAll = () => {
-  const [TodosList, setTodosList] = useState<ITodoItem[]>([]);
+  const [todosList, setTodosList] = useState<ITodoItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchAllTodos = async () => {
@@ -40,16 +41,15 @@ const GetAll = () => {
     <div>
       {loading ? (
         <Skeleton loading={loading} active />
-      ) : TodosList.length > 0 ? (
+      ) : todosList.length > 0 ? (
         <List
           size="large"
           pagination={{
-            total: TodosList.length,
-            defaultPageSize: 5,
-            showTotal: (total, range) =>
-              `${range[0]}-${range[1]} of ${total} items`,
+            total: todosList.length,
+            showTotal: tableShowTotal,
+            defaultPageSize: tableDefaultPageSize,
           }}
-          dataSource={TodosList}
+          dataSource={todosList}
           renderItem={(item: ITodoItem) => (
             <List.Item key={item.id}>
               <List.Item.Meta
