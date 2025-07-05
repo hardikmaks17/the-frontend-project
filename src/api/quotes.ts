@@ -12,3 +12,7 @@ export const getAllQuotes = () => {
 export const getSingleQuote = (id: number) => {
   return api.get(`${EndPoints.Quotes}/${id}`);
 };
+
+export const getRandomQuote = () => {
+  return api.get(EndPoints.QuotesRandom);
+};

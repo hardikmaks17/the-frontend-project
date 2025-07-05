@@ -16,7 +16,8 @@
       "@pages/*": ["pages/*"],
       "@components/*": ["components/*"],
       "@utils/*": ["utils/*"],
-      "@api/*": ["api/*"]
+      "@api/*": ["api/*"],
+      "@tabs/*": ["tabs/*"]
     }
   }
 }

@@ -3,9 +3,13 @@ import { Tabs } from "antd";
 // Types
 import type { TabsProps } from "antd";
 
+// Utils
+import { QUOTE_TABS } from "@utils/tabs";
+
 // Componets
 import GetAll from "./GetAll";
 import GetSingleQuote from "./GetSingleQuote";
+import GetRandomQuote from "./GetRandomQuote";
 
 const Index = () => {
   const onChange = (key: string) => {
@@ -14,27 +18,23 @@ const Index = () => {
 
   const items: TabsProps["items"] = [
     {
-      key: "1",
-      label: "Get All",
+      key: QUOTE_TABS.GET_ALL.key,
+      label: QUOTE_TABS.GET_ALL.label,
       children: <GetAll />,
     },
     {
-      key: "2",
-      label: "Get Single Quote",
+      key: QUOTE_TABS.GET_SINGLE_QUOTE.key,
+      label: QUOTE_TABS.GET_SINGLE_QUOTE.label,
       children: <GetSingleQuote />,
     },
     {
-      key: "3",
-      label: "Tab 3",
-      children: "Content of Tab Pane 3",
+      key: QUOTE_TABS.GET_RANDOM_QUOTE.key,
+      label: QUOTE_TABS.GET_RANDOM_QUOTE.label,
+      children: <GetRandomQuote />,
     },
   ];
 
-  return (
-    <div>
-      <Tabs defaultActiveKey="1" items={items} onChange={onChange} />
-    </div>
-  );
+  return <Tabs items={items} onChange={onChange} />;
 };
 
 export default Index;
