@@ -3,7 +3,7 @@ import { Layout, Typography } from "antd";
 // Utils
 import links from "@utils/links";
 
-const MainFooter = () => {
+const AdminFooter = () => {
   return (
     <Layout.Footer
       style={{
@@ -26,4 +26,4 @@ const MainFooter = () => {
   );
 };
 
-export default MainFooter;
+export default AdminFooter;

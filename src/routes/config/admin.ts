@@ -5,49 +5,42 @@ import type { IRouteConfig } from "types/index";
 import { AppRoutes } from "@utils/routes";
 
 // Components
-import GuestGuard from "@guards/GuestGuard";
-import MainLayout from "@layouts/mainLayout/index";
-import {
-  DashboardPage,
-  LandingPage,
-  LoginPage,
-  ProfileSettingsPage,
-  QuotesPage,
-} from "./lazyComponents";
 import AuthGuard from "@guards/AuthGuard";
+import GuestGuard from "@guards/GuestGuard";
+import AdminLayout from "@layouts/adminLayout/index";
+import {
+  AdminDashboardPage,
+  AdminLoginPage,
+  AdminProfileSettingsPage,
+  AdminQuotesPage,
+} from "@routes/lazyComponents/admin";
 
-export const routes: IRouteConfig[] = [
+export const adminRoutes: IRouteConfig[] = [
   {
     path: AppRoutes.LOGIN.path,
     title: AppRoutes.LOGIN.title,
-    component: LoginPage,
+    component: AdminLoginPage,
     guard: GuestGuard,
-  },
-  {
-    path: AppRoutes.INDEX.path,
-    title: AppRoutes.INDEX.title,
-    component: LandingPage,
-    index: true,
   },
   {
     path: AppRoutes.DASHBOARD.path,
     title: AppRoutes.DASHBOARD.title,
-    component: DashboardPage,
-    layout: MainLayout,
+    component: AdminDashboardPage,
+    layout: AdminLayout,
     guard: AuthGuard,
   },
   {
     path: AppRoutes.SETTINGS_PROFILE.path,
     title: AppRoutes.SETTINGS_PROFILE.title,
-    component: ProfileSettingsPage,
-    layout: MainLayout,
+    component: AdminProfileSettingsPage,
+    layout: AdminLayout,
     guard: AuthGuard,
   },
   {
     path: AppRoutes.QUOTES.path,
     title: AppRoutes.QUOTES.title,
-    component: QuotesPage,
-    layout: MainLayout,
+    component: AdminQuotesPage,
+    layout: AdminLayout,
     guard: AuthGuard,
   },
 ];

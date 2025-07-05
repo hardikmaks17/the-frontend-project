@@ -21,7 +21,7 @@ const items: MenuItem[] = [
   },
 ];
 
-const MainSider = () => {
+const AdminSider = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
@@ -71,4 +71,4 @@ const MainSider = () => {
   );
 };
 
-export default MainSider;
+export default AdminSider;

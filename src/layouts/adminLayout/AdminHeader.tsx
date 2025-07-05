@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 // Utils
 import { AppRoutes } from "@utils/routes";
 
-const MainHeader = () => {
+const AdminHeader = () => {
   const {
     token: { colorBgContainer },
   } = theme.useToken();
@@ -21,4 +21,4 @@ const MainHeader = () => {
   );
 };
 
-export default MainHeader;
+export default AdminHeader;

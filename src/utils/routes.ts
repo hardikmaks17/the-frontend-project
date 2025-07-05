@@ -2,14 +2,14 @@ export enum RoutePaths {
   INDEX = "/",
   FOURZEROFOUR = "*",
   UNAUTHORIZED = "/unauthorized",
-  DASHBOARD = "/dashboard",
-  LOGIN = "/login",
-  REGISTER = "/register",
-  FORGOT_PASSWORD = "/forgot-password",
-  RESET_PASSWORD = "/reset-password/:token",
-  SETTINGS = "/settings",
-  SETTINGS_PROFILE = "/settings/profile",
-  QUOTES = "/quotes",
+  DASHBOARD = "/admin/dashboard",
+  LOGIN = "/admin/login",
+  REGISTER = "/admin/register",
+  FORGOT_PASSWORD = "/admin/forgot-password",
+  RESET_PASSWORD = "/admin/reset-password/:token",
+  SETTINGS = "/admin/settings",
+  SETTINGS_PROFILE = "/admin/settings/profile",
+  QUOTES = "/admin/quotes",
 }
 
 export enum RouteTitles {

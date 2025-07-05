@@ -5,23 +5,24 @@ import { Outlet } from "react-router-dom";
 import type { ReactNode } from "react";
 
 // Components
-import MainHeader from "./MainHeader";
-import MainFooter from "./MainFooter";
-import MainSider from "./MainSider";
+import AdminHeader from "./AdminHeader";
+import AdminFooter from "./AdminFooter";
+import AdminSider from "./AdminSider";
 
-interface MainLayoutProps {
+interface IAdminLayout {
   children?: ReactNode;
 }
 
-const MainLayout = ({ children }: MainLayoutProps) => {
+const AdminLayout = (props: IAdminLayout) => {
+  const { children } = props;
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
   return (
     <Layout style={{ minHeight: "100vh" }}>
-      <MainSider />
+      <AdminSider />
       <Layout>
-        <MainHeader />
+        <AdminHeader />
         <Layout.Content style={{ margin: "0 16px 16px" }}>
           <Breadcrumb
             style={{ margin: "16px 0" }}
@@ -38,10 +39,10 @@ const MainLayout = ({ children }: MainLayoutProps) => {
           </div>
         </Layout.Content>
         <Divider style={{ marginBlock: 0 }} />
-        <MainFooter />
+        <AdminFooter />
       </Layout>
     </Layout>
   );
 };
 
-export default MainLayout;
+export default AdminLayout;
