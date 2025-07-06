@@ -15,6 +15,7 @@ import PostTodo from "./PostTodo";
 import UpdateTodo from "./UpdateTodo";
 import DeleteTodo from "./DeleteTodo";
 import LimitAndSkip from "./LimitAndSkip";
+import Playground from "./Playground";
 
 const Index = () => {
   const items: TabsProps["items"] = [
@@ -57,6 +58,11 @@ const Index = () => {
       key: TODOS_TABS.LIMIT_AND_SKIP.key,
       label: TODOS_TABS.LIMIT_AND_SKIP.label,
       children: <LimitAndSkip />,
+    },
+    {
+      key: TODOS_TABS.PLAYGROUND.key,
+      label: TODOS_TABS.PLAYGROUND.label,
+      children: <Playground />,
     },
   ];
 

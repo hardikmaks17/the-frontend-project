@@ -13,7 +13,7 @@ import {
 
 // Types
 import type { FormProps } from "antd";
-import type { ITodoItem } from "types/api/todos";
+import type { ITodoAddItem, ITodoItem } from "types/api/todos";
 
 // Apis
 import { postNewTodo } from "@api/todos";
@@ -26,8 +26,6 @@ import messages from "@utils/messages";
 
 // Components
 import TodoStatusIcon from "@components/utils/TodoStatusIcon";
-
-type FieldType = Pick<ITodoItem, "todo" | "completed">;
 
 const initialTodo: ITodoItem = {
   id: 0,
@@ -69,7 +67,7 @@ const PostTodo = () => {
 
   const [messageApi, contextHolder] = message.useMessage();
 
-  const onFinish: FormProps<FieldType>["onFinish"] = (values) => {
+  const onFinish: FormProps<ITodoAddItem>["onFinish"] = (values) => {
     setTodo({
       id: todoID,
       todo: values.todo,
@@ -79,7 +77,7 @@ const PostTodo = () => {
     setTodoID(todoID + 1);
   };
 
-  const onFinishFailed: FormProps<FieldType>["onFinishFailed"] = (error) => {
+  const onFinishFailed: FormProps<ITodoAddItem>["onFinishFailed"] = (error) => {
     console.error("Failed:", error);
     messageApi.error({
       type: "error",
@@ -88,7 +86,7 @@ const PostTodo = () => {
   };
 
   useEffect(() => {
-    if (todo) {
+    if (todo.todo !== "") {
       addNewTodo();
     }
   }, [todo]);
@@ -103,14 +101,14 @@ const PostTodo = () => {
         autoComplete="off"
         layout="inline"
       >
-        <Form.Item<FieldType>
+        <Form.Item<ITodoAddItem>
           label="Todo"
           name="todo"
           rules={[{ required: true, message: messages.validations.required() }]}
         >
           <Input autoFocus />
         </Form.Item>
-        <Form.Item<FieldType>
+        <Form.Item<ITodoAddItem>
           label="Completed"
           name="completed"
           valuePropName="checked"

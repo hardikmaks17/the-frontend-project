@@ -81,6 +81,7 @@ const UpdateTodo = () => {
 
   const onFinish: FormProps<ITodoUpdateItem>["onFinish"] = (values) => {
     handleUpdateTodo(values);
+    setTodoID("");
   };
 
   const onFinishFailed: FormProps<ITodoUpdateItem>["onFinishFailed"] = (
@@ -128,8 +129,8 @@ const UpdateTodo = () => {
           <Checkbox />
         </Form.Item>
         <Form.Item label={null}>
-          <Button type="primary" htmlType="submit">
-            Submit
+          <Button type="primary" htmlType="submit" disabled={!todoID}>
+            Update
           </Button>
         </Form.Item>
       </Form>

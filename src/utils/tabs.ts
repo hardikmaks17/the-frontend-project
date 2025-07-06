@@ -13,4 +13,5 @@ export const TODOS_TABS = {
   UPDATE_TODO: { key: "6", label: "Update Todo" },
   DELETE_TODO: { key: "7", label: "Delete Todo" },
   LIMIT_AND_SKIP: { key: "8", label: "Custom Pagination" },
+  PLAYGROUND: { key: "9", label: "Playground" },
 } as const;

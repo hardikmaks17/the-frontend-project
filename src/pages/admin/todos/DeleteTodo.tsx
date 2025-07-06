@@ -84,6 +84,8 @@ const DeleteTodo = () => {
               key={item.id}
               actions={[
                 <Button
+                  color="red"
+                  variant="filled"
                   onClick={() => {
                     handleDeleteButton(item.id);
                   }}
