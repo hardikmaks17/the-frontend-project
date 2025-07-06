@@ -6,3 +6,8 @@ export interface ITodoItem {
 }
 
 export type ITodoUpdateItem = Pick<ITodoItem, "todo" | "completed">;
+
+export interface ITodoDeleteItem extends ITodoItem {
+  isDeleted?: boolean;
+  deletedOn?: string;
+}

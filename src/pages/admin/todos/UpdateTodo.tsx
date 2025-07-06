@@ -118,7 +118,7 @@ const UpdateTodo = () => {
           style={{ flexGrow: 0.3 }}
           rules={[{ required: true, message: messages.validations.required() }]}
         >
-          <Input autoFocus />
+          <Input />
         </Form.Item>
         <Form.Item<ITodoUpdateItem>
           label="Completed"

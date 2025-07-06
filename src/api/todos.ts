@@ -32,6 +32,10 @@ export const updateTodo = (id: string, data: ITodoUpdateItem) => {
   return api.patch(`${EndPoints.Todos}/${id}`, data);
 };
 
+export const deleteTodo = (id: ITodoItem["id"]) => {
+  return api.delete(`${EndPoints.Todos}/${id}`);
+};
+
 export const limitAndSkipTodo = (limit: number, skip: number) => {
   return api.get(`${EndPoints.Todos}?limit=${limit}&skip=${skip}`);
 };

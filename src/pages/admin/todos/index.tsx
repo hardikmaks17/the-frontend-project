@@ -13,6 +13,7 @@ import GetTodoByUser from "./GetTodoByUser";
 import GetRandomTodo from "./GetRandomTodo";
 import PostTodo from "./PostTodo";
 import UpdateTodo from "./UpdateTodo";
+import DeleteTodo from "./DeleteTodo";
 import LimitAndSkip from "./LimitAndSkip";
 
 const Index = () => {
@@ -46,6 +47,11 @@ const Index = () => {
       key: TODOS_TABS.UPDATE_TODO.key,
       label: TODOS_TABS.UPDATE_TODO.label,
       children: <UpdateTodo />,
+    },
+    {
+      key: TODOS_TABS.DELETE_TODO.key,
+      label: TODOS_TABS.DELETE_TODO.label,
+      children: <DeleteTodo />,
     },
     {
       key: TODOS_TABS.LIMIT_AND_SKIP.key,
