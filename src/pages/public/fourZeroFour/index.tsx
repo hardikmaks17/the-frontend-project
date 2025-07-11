@@ -6,7 +6,7 @@ const Index = () => {
   const navigate = useNavigate();
 
   const handleBackHome = () => {
-    navigate(RoutePaths.DASHBOARD);
+    navigate(RoutePaths.INDEX);
   };
   return (
     <Result

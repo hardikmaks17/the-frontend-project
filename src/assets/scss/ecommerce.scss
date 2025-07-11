@@ -1,0 +1,21 @@
+@use "common/variables";
+
+.EcommerceLayout {
+  .EHeader {
+    border-bottom: 1px solid variables.$color-divider;
+  }
+  .ESider {
+    padding: variables.$spacing-md;
+    border-right: 1px solid variables.$color-divider;
+  }
+  .EContent {
+    margin: variables.$spacing-md;
+    padding: variables.$spacing-md;
+    border-radius: variables.$border-md;
+    background-color: variables.$color-paper;
+  }
+  .EFooter {
+    text-align: center;
+    border-top: 1px solid variables.$color-divider;
+  }
+}
