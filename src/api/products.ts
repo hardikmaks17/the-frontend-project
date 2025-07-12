@@ -12,3 +12,7 @@ export const getAllProducts = () => {
 export const getPaginatedProducts = (limit: number, skip: number) => {
   return api.get(`${EndPoints.Products}?limit=${limit}&skip=${skip}`);
 };
+
+export const getProductCategoryList = () => {
+  return api.get(EndPoints.ProductsCategoryList);
+};

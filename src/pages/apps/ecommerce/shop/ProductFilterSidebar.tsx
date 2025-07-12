@@ -1,11 +1,25 @@
-import { useState } from "react";
-import { Checkbox, InputNumber, Select, Rate, Divider, Slider } from "antd";
+import { useEffect, useState } from "react";
+import {
+  Checkbox,
+  InputNumber,
+  Select,
+  Rate,
+  Divider,
+  Slider,
+  message,
+} from "antd";
 
 // Types
 import type CheckboxValueType from "antd/es/checkbox/Group";
+import type { ICategoryList } from "types/api/products";
+
+// Apis
+import { getProductCategoryList } from "@api/products";
+import { Status } from "@utils/constants";
+import { toTitleCase } from "@utils/string";
+
 type ICheckboxValueType = typeof CheckboxValueType;
 
-const categories = ["beauty", "electronics", "fashion", "home"];
 const brands = ["Essence", "Maybelline", "L'Oréal", "CoverGirl"];
 const availabilityOptions = ["In Stock", "Low Stock", "Out of Stock"];
 const discountOptions = ["Min 10%", "Min 20%", "Min 50%"];
@@ -23,6 +37,8 @@ const sortOptions = [
 ];
 
 const ProductFilterSidebar = () => {
+  const [messageApi, contextHolder] = message.useMessage();
+  const [categoryList, setCategoryList] = useState<ICategoryList>([]);
   const [selectedCategories, setSelectedCategories] = useState<
     ICheckboxValueType[]
   >([]);
@@ -44,8 +60,26 @@ const ProductFilterSidebar = () => {
     setPriceRange(value);
   };
 
+  const fetchCategoryList = async () => {
+    try {
+      const response = await getProductCategoryList();
+      if (response.status === Status.Success) {
+        setCategoryList(response.data);
+      } else {
+        messageApi.error(response.statusText);
+      }
+    } catch (error: any) {
+      messageApi.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCategoryList();
+  }, []);
+
   return (
     <div className="ProductFilterSidebar-Parent">
+      {contextHolder}
       <div className="ProductFilterSidebar">
         <Divider orientation="center">Sort By</Divider>
         <Select value={sortBy} onChange={setSortBy} style={{ width: "100%" }}>
@@ -58,13 +92,12 @@ const ProductFilterSidebar = () => {
 
         <Divider orientation="center">Category</Divider>
         <Checkbox.Group
-          options={categories}
           value={selectedCategories}
           onChange={setSelectedCategories}
         >
-          {categories.map((cat) => (
-            <Checkbox key={cat} value={cat}>
-              {cat}
+          {categoryList.map((category) => (
+            <Checkbox key={category} value={category}>
+              {toTitleCase(category)}
             </Checkbox>
           ))}
         </Checkbox.Group>

@@ -37,3 +37,5 @@ export interface IProductItem {
   thumbnail: string;
   images: string[];
 }
+
+export type ICategoryList = string[];
