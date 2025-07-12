@@ -1,4 +1,5 @@
 @use "common/variables";
+@use "common/mixins";
 
 .EcommerceLayout {
   .EHeader {
@@ -17,5 +18,11 @@
   .EFooter {
     text-align: center;
     border-top: 1px solid variables.$color-divider;
+  }
+}
+
+.Component_ProductCard {
+  .ant-card-meta-title {
+    @include mixins.max-line(1);
   }
 }

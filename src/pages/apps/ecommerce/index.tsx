@@ -4,12 +4,12 @@ import { Flex } from "antd";
 import "@assets/scss/ecommerce.scss";
 
 // Components
-import ComingSoon from "@components/utils/ComingSoon";
+import Shop from "./shop/index";
 
 const Index = () => {
   return (
     <Flex vertical>
-      <ComingSoon page="E-commerce" />
+      <Shop />
     </Flex>
   );
 };
