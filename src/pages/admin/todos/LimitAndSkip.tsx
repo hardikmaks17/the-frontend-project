@@ -22,7 +22,7 @@ import TodoStatusIcon from "@components/utils/TodoStatusIcon";
 
 const LimitAndSkip = () => {
   const [totalTodos, setTotalTodos] = useState<number>(0);
-  const [limit, setLimit] = useState<number>(5);
+  const [limit, setLimit] = useState<number>(tableDefaultPageSize);
   const [skip, setSkip] = useState<number>(0);
   const [pageSize, setPageSize] = useState<number>(tableDefaultPageSize);
   const [todosList, setTodosList] = useState<ITodoItem[]>([]);

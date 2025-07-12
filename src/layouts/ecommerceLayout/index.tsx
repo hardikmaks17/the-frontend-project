@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 
 // Components
 import EHeader from "./EHeader";
-import ESider from "./ESider";
 import EFooter from "./EFooter";
 
 interface IAdminLayout {
@@ -19,7 +18,6 @@ const EcommerceLayout = (props: IAdminLayout) => {
     <Layout className="EcommerceLayout">
       <EHeader />
       <Layout>
-        <ESider />
         <Layout.Content>
           <Flex className="EContent">{children || <Outlet />}</Flex>
         </Layout.Content>

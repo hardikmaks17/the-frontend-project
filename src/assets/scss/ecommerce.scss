@@ -26,3 +26,30 @@
     @include mixins.max-line(1);
   }
 }
+
+.ProductFilterSidebar-Parent {
+  .ProductFilterSidebar {
+    position: sticky;
+    top: 0;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 8px;
+
+    &__Title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    &__PriceInputs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+
+      span {
+        margin: 0 8px;
+      }
+    }
+  }
+}
