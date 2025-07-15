@@ -1,7 +1,17 @@
 import axios from "axios";
 
+// Types
+import type {
+  IProductCategory,
+  IProductFilters,
+  IProductOrder,
+  IProductPagination,
+  IProductSortBy,
+} from "types/api/products";
+
 // Utils
 import { BASE_URL, EndPoints } from "@utils/endpoints";
+import { buildProductQueryParams } from "@utils/helper";
 
 const api = axios.create({ baseURL: BASE_URL });
 
@@ -9,7 +19,27 @@ export const getAllProducts = () => {
   return api.get(EndPoints.Products);
 };
 
-export const getPaginatedProducts = (limit: number, skip: number) => {
+export const getAllProductsSorted = (
+  sortBy: IProductSortBy,
+  order: IProductOrder,
+) => {
+  return api.get(`${EndPoints.Products}?sortBy=${sortBy}&order=${order}`);
+};
+
+export const getProductsByCategory = (props: IProductCategory) => {
+  const { category, ...rest } = props;
+  const params = buildProductQueryParams(rest);
+  return api.get(`${EndPoints.ProductsByCategory}/${category}?${params}`);
+};
+
+export const getFilteredProducts = (props: IProductFilters) => {
+  const params = buildProductQueryParams(props);
+  const finalEndpoint = `${EndPoints.Products}?${params}`;
+  return api.get(finalEndpoint);
+};
+
+export const getPaginatedProducts = (props: IProductPagination) => {
+  const { limit, skip } = props;
   return api.get(`${EndPoints.Products}?limit=${limit}&skip=${skip}`);
 };
 

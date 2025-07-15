@@ -8,4 +8,5 @@ export enum EndPoints {
   TodosRandom = "/todos/random",
   Products = "/products",
   ProductsCategoryList = "/products/category-list",
+  ProductsByCategory = "/products/category",
 }

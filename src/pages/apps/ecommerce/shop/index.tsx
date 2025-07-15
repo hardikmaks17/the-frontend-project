@@ -2,24 +2,25 @@ import { useEffect, useState } from "react";
 import { Divider, Flex, message, Pagination, Typography } from "antd";
 
 // Types
-import type { PaginationProps } from "antd";
-import type { IProductItem } from "types/api/products";
+import type { PaginationProps, RadioProps } from "antd";
+import type { IProductItem, IProductSortBy } from "types/api/products";
 
 // Assets
 import "@assets/scss/ecommerce.scss";
 
 // Apis
-import { getPaginatedProducts } from "@api/products";
+import { getFilteredProducts, getProductsByCategory } from "@api/products";
 
 // Utils
 import { Status } from "@utils/constants";
 import { tablePageSizeOptions, tableShowTotal } from "@utils/table";
-
-const tableDefaultPageSize = 30;
+import { parseSortValue } from "@utils/helper";
 
 // Components
 import ProductList from "./ProductList";
 import ProductFilterSidebar from "./ProductFilterSidebar";
+
+const tableDefaultPageSize = 30;
 
 const Index = () => {
   const [messageApi, contextHolder] = message.useMessage();
@@ -29,9 +30,43 @@ const Index = () => {
   const [limit, setLimit] = useState<number>(tableDefaultPageSize);
   const [skip, setSkip] = useState<number>(0);
   const [pageSize, setPageSize] = useState<number>(tableDefaultPageSize);
+  const [sortByWithOrder, setSortByWithOrder] = useState<IProductSortBy>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
 
   const fetchAllProducts = async () => {
-    const response = await getPaginatedProducts(limit, skip);
+    const { order, sortBy } = parseSortValue(sortByWithOrder);
+    const response = await getFilteredProducts({
+      limit,
+      skip,
+      order: order,
+      sortBy: sortBy,
+    });
+    try {
+      if (response.status === Status.Success) {
+        setData(response.data.products);
+        setTotal(response.data.total);
+        setLimit(response.data.limit);
+        setSkip(response.data.skip);
+      } else {
+        messageApi.error(response.statusText);
+      }
+    } catch (error: any) {
+      messageApi.error({
+        content: error.response.data.message,
+      });
+    }
+    setLoading(false);
+  };
+
+  const fetchProductsByCategory = async () => {
+    const { order, sortBy } = parseSortValue(sortByWithOrder);
+    const response = await getProductsByCategory({
+      category: selectedCategory,
+      limit,
+      skip,
+      order,
+      sortBy,
+    });
     try {
       if (response.status === Status.Success) {
         setData(response.data.products);
@@ -62,9 +97,21 @@ const Index = () => {
     setLimit(size);
   };
 
+  const handleSortBy = (value: string) => {
+    setSortByWithOrder(value);
+  };
+
+  const handleSelectedCategory: RadioProps["onChange"] = (event) => {
+    setSelectedCategory(event.target.value);
+  };
+
   useEffect(() => {
-    fetchAllProducts();
-  }, [limit, skip]);
+    if (selectedCategory) {
+      fetchProductsByCategory();
+    } else {
+      fetchAllProducts();
+    }
+  }, [limit, skip, selectedCategory, sortByWithOrder]);
 
   return (
     <Flex vertical>
@@ -72,7 +119,12 @@ const Index = () => {
       <Typography.Title>Product List</Typography.Title>
       <Divider />
       <Flex gap="large">
-        <ProductFilterSidebar />
+        <ProductFilterSidebar
+          sortBy={sortByWithOrder}
+          handleSortBy={handleSortBy}
+          selectedCategory={selectedCategory}
+          handleSelectedCategory={handleSelectedCategory}
+        />
         <Flex vertical>
           <ProductList data={data} loading={loading} />
           <Divider />

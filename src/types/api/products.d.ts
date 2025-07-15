@@ -38,4 +38,47 @@ export interface IProductItem {
   images: string[];
 }
 
-export type ICategoryList = string[];
+export type ICategoryList = [
+  "beauty",
+  "fragrances",
+  "furniture",
+  "groceries",
+  "home-decoration",
+  "kitchen-accessories",
+  "laptops",
+  "mens-shirts",
+  "mens-shoes",
+  "mens-watches",
+  "mobile-accessories",
+  "motorcycle",
+  "skin-care",
+  "smartphones",
+  "sports-accessories",
+  "sunglasses",
+  "tablets",
+  "tops",
+  "vehicle",
+  "womens-bags",
+  "womens-dresses",
+  "womens-jewellery",
+  "womens-shoes",
+  "womens-watches",
+];
+
+export type IProductOrder = "asc" | "desc";
+export type IProductSortBy = string;
+export interface IProductPagination {
+  limit: number;
+  skip: number;
+}
+
+export interface IProductFilters {
+  order?: IProductOrder;
+  sortBy?: IProductSortBy;
+  limit?: IProductPagination["limit"];
+  skip?: IProductPagination["skip"];
+}
+
+export interface IProductCategory extends IProductFilters {
+  category: string;
+}

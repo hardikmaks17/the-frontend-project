@@ -7,9 +7,11 @@ import {
   Divider,
   Slider,
   message,
+  Radio,
 } from "antd";
 
 // Types
+import type { RadioProps } from "antd";
 import type CheckboxValueType from "antd/es/checkbox/Group";
 import type { ICategoryList } from "types/api/products";
 
@@ -30,18 +32,25 @@ const deliveryOptions = [
   "Ships in 1 month",
 ];
 const sortOptions = [
-  { label: "Price: Low to High", value: "price_asc" },
-  { label: "Price: High to Low", value: "price_desc" },
-  { label: "Rating: High to Low", value: "rating_desc" },
-  { label: "Newest", value: "newest" },
+  { label: "Select", value: "" },
+  { label: "Price: Low to High", value: "price-asc" },
+  { label: "Price: High to Low", value: "price-desc" },
+  { label: "Rating: Low to High", value: "rating-asc" },
+  { label: "Rating: High to Low", value: "rating-desc" },
 ];
 
-const ProductFilterSidebar = () => {
+interface IProductFilterSidebar {
+  sortBy?: string;
+  handleSortBy: (value: string) => void;
+  selectedCategory: RadioProps["value"];
+  handleSelectedCategory: RadioProps["onChange"];
+}
+
+const ProductFilterSidebar = (props: IProductFilterSidebar) => {
+  const { sortBy, handleSortBy, selectedCategory, handleSelectedCategory } =
+    props;
   const [messageApi, contextHolder] = message.useMessage();
-  const [categoryList, setCategoryList] = useState<ICategoryList>([]);
-  const [selectedCategories, setSelectedCategories] = useState<
-    ICheckboxValueType[]
-  >([]);
+  const [categoryList, setCategoryList] = useState<RadioProps["value"][]>([{}]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<number[]>([0, 100]);
   const [minRating, setMinRating] = useState<number>(0);
@@ -54,17 +63,27 @@ const ProductFilterSidebar = () => {
   const [selectedDeliveryTimes, setSelectedDeliveryTimes] = useState<
     ICheckboxValueType[]
   >([]);
-  const [sortBy, setSortBy] = useState<string>("price_asc");
 
   const onPriceChange = (value: number[]) => {
     setPriceRange(value);
+  };
+
+  const getFormattedCategoryList = (list: ICategoryList) => {
+    const formattedCategory = list.map((item) => {
+      return {
+        value: item,
+        label: toTitleCase(item),
+      };
+    });
+    return formattedCategory;
   };
 
   const fetchCategoryList = async () => {
     try {
       const response = await getProductCategoryList();
       if (response.status === Status.Success) {
-        setCategoryList(response.data);
+        const formattedCategoryList = getFormattedCategoryList(response.data);
+        setCategoryList(formattedCategoryList);
       } else {
         messageApi.error(response.statusText);
       }
@@ -82,7 +101,7 @@ const ProductFilterSidebar = () => {
       {contextHolder}
       <div className="ProductFilterSidebar">
         <Divider orientation="center">Sort By</Divider>
-        <Select value={sortBy} onChange={setSortBy} style={{ width: "100%" }}>
+        <Select value={sortBy} onChange={(value) => handleSortBy(value)}>
           {sortOptions.map((opt) => (
             <Select.Option key={opt.value} value={opt.value}>
               {opt.label}
@@ -91,16 +110,11 @@ const ProductFilterSidebar = () => {
         </Select>
 
         <Divider orientation="center">Category</Divider>
-        <Checkbox.Group
-          value={selectedCategories}
-          onChange={setSelectedCategories}
-        >
-          {categoryList.map((category) => (
-            <Checkbox key={category} value={category}>
-              {toTitleCase(category)}
-            </Checkbox>
-          ))}
-        </Checkbox.Group>
+        <Radio.Group
+          value={selectedCategory}
+          onChange={handleSelectedCategory}
+          options={categoryList}
+        />
 
         <Divider orientation="center">Brand</Divider>
         <Select
@@ -108,7 +122,6 @@ const ProductFilterSidebar = () => {
           placeholder="Select brands"
           value={selectedBrands}
           onChange={setSelectedBrands}
-          style={{ width: "100%" }}
         >
           {brands.map((brand) => (
             <Select.Option key={brand} value={brand}>

@@ -34,13 +34,11 @@
     padding: 16px;
     background-color: #fff;
     border-radius: 8px;
-
     &__Title {
       font-size: 18px;
       font-weight: 600;
       margin-bottom: 12px;
     }
-
     &__PriceInputs {
       display: flex;
       justify-content: space-between;
@@ -50,6 +48,9 @@
       span {
         margin: 0 8px;
       }
+    }
+    .ant-select {
+      width: 100%;
     }
   }
 }

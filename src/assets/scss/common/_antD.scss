@@ -12,6 +12,11 @@
   }
 }
 
+.ant-radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
 .ant-checkbox-group {
   flex-direction: column;
 }

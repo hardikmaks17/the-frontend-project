@@ -1,3 +1,10 @@
+// Types
+import type {
+  IProductFilters,
+  IProductOrder,
+  IProductSortBy,
+} from "types/api/products";
+
 export const noDataFound = (item: string) => {
   return `No ${item} to show`;
 };
@@ -44,3 +51,42 @@ export function formatInr(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+/**
+ * Parses a sort option value (e.g., "price-asc") into an object containing sortBy and order.
+ *
+ * @param value - The sort option value in the format "field-order" (e.g., "price-asc").
+ * @returns An object with sortBy (e.g., "price") and order ("asc" | "desc").
+ * @throws Error if the order part is not "asc" or "desc".
+ */
+export function parseSortValue(value: string): {
+  sortBy: IProductSortBy;
+  order: IProductOrder;
+} {
+  const [sortBy, orderRaw] = value.split("-");
+  const order: IProductOrder =
+    orderRaw === "asc" || orderRaw === "desc" ? orderRaw : "asc";
+
+  return {
+    sortBy,
+    order,
+  };
+}
+
+/**
+ * Generates URL search parameters for filtering products based on optional filters like limit, skip, order, and sortBy.
+ *
+ * @param props - An object containing optional pagination and sorting filters.
+ * @returns URLSearchParams object ready to be appended to a URL.
+ */
+export const buildProductQueryParams = (props: IProductFilters) => {
+  const { limit, skip, order, sortBy } = props;
+  const params = new URLSearchParams();
+
+  if (limit) params.append("limit", String(limit));
+  if (skip) params.append("skip", String(skip));
+  if (order) params.append("order", order);
+  if (sortBy) params.append("sortBy", sortBy);
+
+  return params;
+};
