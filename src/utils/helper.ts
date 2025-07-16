@@ -80,13 +80,14 @@ export function parseSortValue(value: string): {
  * @returns URLSearchParams object ready to be appended to a URL.
  */
 export const buildProductQueryParams = (props: IProductFilters) => {
-  const { limit, skip, order, sortBy } = props;
+  const { limit, skip, order, sortBy, search } = props;
   const params = new URLSearchParams();
 
   if (limit) params.append("limit", String(limit));
   if (skip) params.append("skip", String(skip));
   if (order) params.append("order", order);
   if (sortBy) params.append("sortBy", sortBy);
+  if (search) params.append("q", search);
 
   return params;
 };

@@ -77,6 +77,7 @@ export interface IProductFilters {
   sortBy?: IProductSortBy;
   limit?: IProductPagination["limit"];
   skip?: IProductPagination["skip"];
+  search?: string;
 }
 
 export interface IProductCategory extends IProductFilters {

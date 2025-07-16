@@ -46,3 +46,8 @@ export const getPaginatedProducts = (props: IProductPagination) => {
 export const getProductCategoryList = () => {
   return api.get(EndPoints.ProductsCategoryList);
 };
+
+export const getSearchProduct = (props: IProductFilters) => {
+  const params = buildProductQueryParams(props);
+  return api.get(`${EndPoints.ProductsSearch}?${params}`);
+};

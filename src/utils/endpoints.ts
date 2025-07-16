@@ -9,4 +9,5 @@ export enum EndPoints {
   Products = "/products",
   ProductsCategoryList = "/products/category-list",
   ProductsByCategory = "/products/category",
+  ProductsSearch = "/products/search",
 }

@@ -8,7 +8,7 @@ import Shop from "./shop/index";
 
 const Index = () => {
   return (
-    <Flex vertical>
+    <Flex vertical flex={1}>
       <Shop />
     </Flex>
   );
