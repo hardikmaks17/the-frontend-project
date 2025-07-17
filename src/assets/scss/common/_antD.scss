@@ -1,3 +1,5 @@
+@use "variables";
+
 .ant-rate-star {
   .anticon {
     svg {
@@ -19,4 +21,10 @@
 
 .ant-checkbox-group {
   flex-direction: column;
+}
+
+.ant-card {
+  .ant-card-head {
+    border-color: variables.$color-divider;
+  }
 }

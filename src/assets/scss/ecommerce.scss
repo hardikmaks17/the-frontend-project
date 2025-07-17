@@ -54,3 +54,69 @@
     }
   }
 }
+
+.ProductDetailContainer {
+  padding: 24px;
+  .ProductCard {
+    background-color: white;
+    .ant-card-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: white;
+    }
+    .ant-card-body {
+      .ImageWrapper {
+        position: sticky;
+        top: 56px;
+        z-index: 1;
+        background-color: white;
+        .ant-image {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  .Description {
+    margin-bottom: 16px;
+  }
+
+  .TagList {
+    margin-bottom: 16px;
+  }
+
+  .AvailabilityBadge {
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .Descriptions {
+    margin-top: 16px;
+  }
+
+  .ReviewsSection {
+    margin-top: 32px;
+  }
+
+  .ReviewerName {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+
+  .ReviewDate {
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  .ImageGallery {
+    margin-top: 8px;
+  }
+
+  .MainImage {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+}

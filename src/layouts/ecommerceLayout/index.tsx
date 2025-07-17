@@ -4,6 +4,9 @@ import { Outlet } from "react-router-dom";
 // Types
 import type { ReactNode } from "react";
 
+// Assets
+import "@assets/scss/ecommerce.scss";
+
 // Components
 import EHeader from "./EHeader";
 import EFooter from "./EFooter";

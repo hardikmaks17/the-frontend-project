@@ -12,6 +12,7 @@ export enum RoutePaths {
   QUOTES = "/admin/quotes",
   TODOS = "/admin/todos",
   ECOMMERCE = "/app/ecommerce",
+  ECOMMERCE_PRODUCT = "/app/ecommerce/product/:id",
 }
 
 export enum RouteTitles {
@@ -28,6 +29,7 @@ export enum RouteTitles {
   QUOTES = "Quotes",
   TODOS = "Todos",
   ECOMMERCE = "Ecommerce",
+  ECOMMERCE_PRODUCT = "Product Detail",
 }
 
 export const AppRoutes = {
@@ -70,5 +72,9 @@ export const AppRoutes = {
   ECOMMERCE: {
     path: RoutePaths.ECOMMERCE,
     title: RouteTitles.ECOMMERCE,
+  },
+  ECOMMERCE_PRODUCT: {
+    path: RoutePaths.ECOMMERCE_PRODUCT,
+    title: RouteTitles.ECOMMERCE_PRODUCT,
   },
 };

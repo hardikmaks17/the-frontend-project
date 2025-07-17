@@ -3,13 +3,6 @@ import { Card, Flex, Rate, Tag, Typography } from "antd";
 // Types
 import type { IProductItem } from "types/api/products";
 
-// Assets
-import {
-  EditOutlined,
-  EllipsisOutlined,
-  SettingOutlined,
-} from "@ant-design/icons";
-
 // Utils
 import {
   convertUsdToInr,
@@ -17,9 +10,12 @@ import {
   getOriginalPriceInInr,
 } from "@utils/helper";
 import { toTitleCase } from "@utils/string";
+import { useNavigate } from "react-router-dom";
+import { RoutePaths } from "@utils/routes";
 
 const ProductCard = (props: IProductItem) => {
   const {
+    id,
     sku,
     title,
     description,
@@ -31,19 +27,20 @@ const ProductCard = (props: IProductItem) => {
     shippingInformation,
   } = props;
 
-  const actions: React.ReactNode[] = [
-    <EditOutlined key="edit" />,
-    <SettingOutlined key="setting" />,
-    <EllipsisOutlined key="ellipsis" />,
-  ];
+  const navigate = useNavigate();
+
+  const handleProductDetail = () => {
+    const path = RoutePaths.ECOMMERCE_PRODUCT.replace(":id", String(id));
+    navigate(path);
+  };
 
   return (
     <Card
       hoverable
       size="small"
       className="Component_ProductCard"
-      actions={actions}
       cover={<img alt={`Product Image - ${sku}`} src={thumbnail} />}
+      onClick={handleProductDetail}
     >
       <Flex gap="middle" vertical>
         <Card.Meta

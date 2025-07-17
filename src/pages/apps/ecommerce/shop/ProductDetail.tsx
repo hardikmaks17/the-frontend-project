@@ -1,0 +1,324 @@
+import { useEffect, useState } from "react";
+import {
+  Card,
+  Row,
+  Col,
+  Tag,
+  Rate,
+  List,
+  Descriptions,
+  Image,
+  Badge,
+  message,
+  Divider,
+  Flex,
+  Typography,
+  Button,
+} from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+
+// Types
+import type { DescriptionsProps } from "antd";
+
+// Assets
+import { ArrowLeftOutlined } from "@ant-design/icons";
+
+// Apis
+import { getSingleProduct } from "@api/products";
+
+// Utils
+import { Status } from "@utils/constants";
+import { toTitleCase } from "@utils/string";
+import { convertUsdToInr, formatInr } from "@utils/helper";
+
+interface Review {
+  rating: number;
+  comment: string;
+  date: string;
+  reviewerName: string;
+  reviewerEmail: string;
+}
+
+interface Dimensions {
+  width: number;
+  height: number;
+  depth: number;
+}
+
+interface Meta {
+  createdAt: string;
+  updatedAt: string;
+  barcode: string;
+  qrCode: string;
+}
+
+interface ProductData {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  price: number;
+  discountPercentage: number;
+  rating: number;
+  stock: number;
+  tags: string[];
+  brand: string;
+  sku: string;
+  weight: number;
+  dimensions: Dimensions;
+  warrantyInformation: string;
+  shippingInformation: string;
+  availabilityStatus: string;
+  reviews: Review[];
+  returnPolicy: string;
+  minimumOrderQuantity: number;
+  meta: Meta;
+  thumbnail: string;
+  images: string[];
+}
+
+const staticProduct = {
+  id: 1,
+  title: "Essence Mascara Lash Princess",
+  description:
+    "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+  category: "beauty",
+  price: 9.99,
+  discountPercentage: 7.17,
+  rating: 4.94,
+  stock: 5,
+  tags: ["beauty", "mascara"],
+  brand: "Essence",
+  sku: "RCH45Q1A",
+  weight: 2,
+  dimensions: {
+    width: 23.17,
+    height: 14.43,
+    depth: 28.01,
+  },
+  warrantyInformation: "1 month warranty",
+  shippingInformation: "Ships in 1 month",
+  availabilityStatus: "Low Stock",
+  reviews: [
+    {
+      rating: 2,
+      comment: "Very unhappy with my purchase!",
+      date: "2024-05-23T08:56:21.618Z",
+      reviewerName: "John Doe",
+      reviewerEmail: "john.doe@x.dummyjson.com",
+    },
+    {
+      rating: 2,
+      comment: "Not as described!",
+      date: "2024-05-23T08:56:21.618Z",
+      reviewerName: "Nolan Gonzalez",
+      reviewerEmail: "nolan.gonzalez@x.dummyjson.com",
+    },
+    {
+      rating: 5,
+      comment: "Very satisfied!",
+      date: "2024-05-23T08:56:21.618Z",
+      reviewerName: "Scarlett Wright",
+      reviewerEmail: "scarlett.wright@x.dummyjson.com",
+    },
+  ],
+  returnPolicy: "30 days return policy",
+  minimumOrderQuantity: 24,
+  meta: {
+    createdAt: "2024-05-23T08:56:21.618Z",
+    updatedAt: "2024-05-23T08:56:21.618Z",
+    barcode: "9164035109868",
+    qrCode: "...",
+  },
+  thumbnail: "...",
+  images: ["...", "...", "..."],
+};
+
+const ProductDetail = () => {
+  const [messageApi, contextHolder] = message.useMessage();
+  const params = useParams();
+  const navigate = useNavigate();
+
+  const [data, setData] = useState<ProductData>(staticProduct);
+
+  const discountPrice = (
+    data.price -
+    (data.price * data.discountPercentage) / 100
+  ).toFixed(2);
+
+  const availabilityColor =
+    data.availabilityStatus === "Low Stock" ? "red" : "green";
+
+  const descriptions: DescriptionsProps["items"] = [
+    { key: "brand", label: "Brand", children: data.brand },
+    { key: "sku", label: "SKU", children: data.sku },
+    {
+      key: "category",
+      label: "Category",
+      children: toTitleCase(data.category),
+    },
+    {
+      key: "price",
+      label: "Price",
+      children: `${formatInr(convertUsdToInr(Number(discountPrice)))} (Discount: ${data.discountPercentage}%)`,
+    },
+    {
+      key: "rating",
+      label: "Rating",
+      children: <Rate disabled defaultValue={data.rating} />,
+    },
+    { key: "stock", label: "Stock", children: data.stock },
+    { key: "weight", label: "Weight", children: `${data.weight}g` },
+    {
+      key: "dimensions",
+      label: "Dimensions",
+      children: `${data.dimensions.width} x ${data.dimensions.height} x ${data.dimensions.depth} mm`,
+    },
+    { key: "warranty", label: "Warranty", children: data.warrantyInformation },
+    {
+      key: "shipping",
+      label: "Shipping Info",
+      children: data.shippingInformation,
+    },
+    {
+      key: "returnPolicy",
+      label: "Return Policy",
+      children: data.returnPolicy,
+    },
+    {
+      key: "minOrderQty",
+      label: "Minimum Order Quantity",
+      children: data.minimumOrderQuantity,
+    },
+    { key: "barcode", label: "Barcode", children: data.meta.barcode },
+    {
+      key: "createdAt",
+      label: "Created At",
+      children: new Date(data.meta.createdAt).toLocaleDateString(),
+    },
+    {
+      key: "updatedAt",
+      label: "Updated At",
+      children: new Date(data.meta.updatedAt).toLocaleDateString(),
+    },
+  ];
+
+  const fetchSingleProduct = async () => {
+    try {
+      const response = await getSingleProduct(params.id ?? "");
+      if (response.status === Status.Success) {
+        setData(response.data);
+      } else {
+        messageApi.error({
+          content: response.statusText,
+        });
+      }
+    } catch (error: any) {
+      messageApi.error(error);
+    }
+  };
+
+  const handleBackButton = () => {
+    navigate(-1);
+  };
+
+  const renderTitle = () => {
+    return (
+      <Flex align="center" gap="small">
+        <Button
+          type="text"
+          shape="circle"
+          icon={<ArrowLeftOutlined size={24} />}
+          style={{ padding: 0 }}
+          size="small"
+          onClick={handleBackButton}
+        />
+        <Typography>{data.title}</Typography>
+      </Flex>
+    );
+  };
+
+  useEffect(() => {
+    fetchSingleProduct();
+  }, []);
+
+  return (
+    <div className="ProductDetailContainer">
+      {contextHolder}
+      <Card title={renderTitle()} className="ProductCard">
+        <Row gutter={[16, 16]} align="top">
+          <Col xs={24} md={12} className="ImageWrapper">
+            <Image.PreviewGroup>
+              <Image
+                src={data.thumbnail}
+                alt={data.title}
+                className="MainImage"
+              />
+              <Row gutter={8} className="ImageGallery">
+                {data.images.map((img, index) => (
+                  <Col span={6} key={index}>
+                    <Image src={img} alt={`${data.title}-${index}`} />
+                  </Col>
+                ))}
+              </Row>
+            </Image.PreviewGroup>
+          </Col>
+
+          <Col xs={24} md={12}>
+            <p className="Description">{data.description}</p>
+
+            <div className="TagList">
+              {data.tags.map((tag) => (
+                <Tag key={tag}>{toTitleCase(tag)}</Tag>
+              ))}
+            </div>
+
+            <Badge
+              color={availabilityColor}
+              text={data.availabilityStatus}
+              className="AvailabilityBadge"
+            />
+
+            <Descriptions
+              title="Product Details"
+              items={descriptions}
+              column={1}
+              bordered
+              size="small"
+              className="Descriptions"
+            />
+          </Col>
+        </Row>
+
+        <div className="ReviewsSection">
+          <Divider />
+          <h3>Reviews</h3>
+          <List
+            dataSource={data.reviews}
+            renderItem={(review) => (
+              <List.Item key={review.reviewerEmail}>
+                <List.Item.Meta
+                  title={
+                    <>
+                      <Rate disabled defaultValue={review.rating} />
+                      <span className="ReviewerName">
+                        {" "}
+                        {review.reviewerName}
+                      </span>
+                    </>
+                  }
+                  description={review.comment}
+                />
+                <div className="ReviewDate">
+                  {new Date(review.date).toLocaleDateString()}
+                </div>
+              </List.Item>
+            )}
+          />
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+export default ProductDetail;

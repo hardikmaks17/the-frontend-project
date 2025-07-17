@@ -5,9 +5,6 @@ import { Divider, Flex, message, Pagination, Typography } from "antd";
 import type { PaginationProps, RadioProps } from "antd";
 import type { IProductItem, IProductSortBy } from "types/api/products";
 
-// Assets
-import "@assets/scss/ecommerce.scss";
-
 // Apis
 import {
   getFilteredProducts,

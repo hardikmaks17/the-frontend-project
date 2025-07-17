@@ -51,3 +51,7 @@ export const getSearchProduct = (props: IProductFilters) => {
   const params = buildProductQueryParams(props);
   return api.get(`${EndPoints.ProductsSearch}?${params}`);
 };
+
+export const getSingleProduct = (id: string) => {
+  return api.get(`${EndPoints.Products}/${id}`);
+};
