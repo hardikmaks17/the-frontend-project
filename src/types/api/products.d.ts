@@ -36,6 +36,7 @@ export interface IProductItem {
   };
   thumbnail: string;
   images: string[];
+  quantity?: number;
 }
 
 export type ICategoryList = [
@@ -82,4 +83,9 @@ export interface IProductFilters {
 
 export interface IProductCategory extends IProductFilters {
   category: string;
+}
+
+export interface IProductAddCart {
+  userId: number;
+  products: IProductItem[];
 }

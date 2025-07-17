@@ -2,6 +2,7 @@ import axios from "axios";
 
 // Types
 import type {
+  IProductAddCart,
   IProductCategory,
   IProductFilters,
   IProductOrder,
@@ -54,4 +55,8 @@ export const getSearchProduct = (props: IProductFilters) => {
 
 export const getSingleProduct = (id: string) => {
   return api.get(`${EndPoints.Products}/${id}`);
+};
+
+export const addNewProductToCard = (data: IProductAddCart) => {
+  return api.post(EndPoints.CartsAdd, data);
 };

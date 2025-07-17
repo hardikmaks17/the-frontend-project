@@ -52,11 +52,11 @@ const ProductCard = (props: IProductItem) => {
           }
         />
         <Flex gap="small" vertical>
-          <Flex justify="space-between" align="center">
+          <Flex justify="space-between" align="center" gap="small" wrap>
             <Tag color="blue">{toTitleCase(category)}</Tag>
             <Rate defaultValue={rating} allowHalf disabled />
           </Flex>
-          <Flex gap="small" align="flex-end" wrap="wrap">
+          <Flex gap="small" align="flex-end" wrap>
             <Typography.Title level={4}>
               {formatInr(convertUsdToInr(price))}
             </Typography.Title>

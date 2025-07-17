@@ -14,70 +14,27 @@ import {
   Flex,
   Typography,
   Button,
+  InputNumber,
 } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 
 // Types
 import type { DescriptionsProps } from "antd";
+import type { IProductAddCart, IProductItem } from "types/api/products";
 
 // Assets
 import { ArrowLeftOutlined } from "@ant-design/icons";
 
 // Apis
-import { getSingleProduct } from "@api/products";
+import { addNewProductToCard, getSingleProduct } from "@api/products";
 
 // Utils
 import { Status } from "@utils/constants";
 import { toTitleCase } from "@utils/string";
 import { convertUsdToInr, formatInr } from "@utils/helper";
+import messages from "@utils/messages";
 
-interface Review {
-  rating: number;
-  comment: string;
-  date: string;
-  reviewerName: string;
-  reviewerEmail: string;
-}
-
-interface Dimensions {
-  width: number;
-  height: number;
-  depth: number;
-}
-
-interface Meta {
-  createdAt: string;
-  updatedAt: string;
-  barcode: string;
-  qrCode: string;
-}
-
-interface ProductData {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  price: number;
-  discountPercentage: number;
-  rating: number;
-  stock: number;
-  tags: string[];
-  brand: string;
-  sku: string;
-  weight: number;
-  dimensions: Dimensions;
-  warrantyInformation: string;
-  shippingInformation: string;
-  availabilityStatus: string;
-  reviews: Review[];
-  returnPolicy: string;
-  minimumOrderQuantity: number;
-  meta: Meta;
-  thumbnail: string;
-  images: string[];
-}
-
-const staticProduct = {
+const staticProduct: IProductItem = {
   id: 1,
   title: "Essence Mascara Lash Princess",
   description:
@@ -139,7 +96,11 @@ const ProductDetail = () => {
   const params = useParams();
   const navigate = useNavigate();
 
-  const [data, setData] = useState<ProductData>(staticProduct);
+  const [data, setData] = useState<IProductItem>(staticProduct);
+  const [cartProduct, setCartProduct] = useState<IProductAddCart>();
+  const [quantity, setQuantity] = useState<number>(1);
+
+  const USER_ID = 1;
 
   const discountPrice = (
     data.price -
@@ -238,6 +199,35 @@ const ProductDetail = () => {
     );
   };
 
+  const handleAddToCart = async () => {
+    if (cartProduct) {
+      try {
+        const response = await addNewProductToCard(cartProduct);
+        if (response.status === Status.SuccessPost) {
+          messageApi.success(
+            messages.api.success.addedCart(messages.labels.product),
+          );
+        } else {
+          messageApi.error(response.statusText);
+        }
+      } catch (error: any) {
+        messageApi.error(error.response.data.message);
+      }
+    }
+  };
+
+  const handleQtyChange = (val: number | null) => {
+    setQuantity(Math.max(1, val ?? 1));
+  };
+
+  useEffect(() => {
+    const productWithQuantity = { ...data, quantity };
+    setCartProduct({
+      userId: USER_ID,
+      products: [productWithQuantity],
+    });
+  }, [quantity, data]);
+
   useEffect(() => {
     fetchSingleProduct();
   }, []);
@@ -265,19 +255,31 @@ const ProductDetail = () => {
           </Col>
 
           <Col xs={24} md={12}>
-            <p className="Description">{data.description}</p>
+            <Typography className="Description">{data.description}</Typography>
 
-            <div className="TagList">
+            <Flex className="TagList">
               {data.tags.map((tag) => (
                 <Tag key={tag}>{toTitleCase(tag)}</Tag>
               ))}
-            </div>
+            </Flex>
 
             <Badge
               color={availabilityColor}
               text={data.availabilityStatus}
               className="AvailabilityBadge"
             />
+
+            <Flex gap="small" align="center">
+              <Typography.Text strong>Quantity:</Typography.Text>
+              <InputNumber
+                min={1}
+                value={quantity}
+                onChange={handleQtyChange}
+              />
+              <Button variant="solid" color="green" onClick={handleAddToCart}>
+                Add to Cart
+              </Button>
+            </Flex>
 
             <Descriptions
               title="Product Details"

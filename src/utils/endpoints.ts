@@ -10,4 +10,6 @@ export enum EndPoints {
   ProductsCategoryList = "/products/category-list",
   ProductsByCategory = "/products/category",
   ProductsSearch = "/products/search",
+  Carts = "/carts",
+  CartsAdd = "/carts/add",
 }
