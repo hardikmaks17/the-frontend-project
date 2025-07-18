@@ -16,14 +16,11 @@ import {
   Button,
   InputNumber,
 } from "antd";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 // Types
 import type { DescriptionsProps } from "antd";
 import type { IProductAddCart, IProductItem } from "types/api/products";
-
-// Assets
-import { ArrowLeftOutlined } from "@ant-design/icons";
 
 // Apis
 import { addNewProductToCard, getSingleProduct } from "@api/products";
@@ -31,7 +28,7 @@ import { addNewProductToCard, getSingleProduct } from "@api/products";
 // Utils
 import { Status } from "@utils/constants";
 import { toTitleCase } from "@utils/string";
-import { convertUsdToInr, formatInr } from "@utils/helper";
+import { convertUsdToInr } from "@utils/helper";
 import messages from "@utils/messages";
 
 const staticProduct: IProductItem = {
@@ -94,7 +91,6 @@ const staticProduct: IProductItem = {
 const ProductDetail = () => {
   const [messageApi, contextHolder] = message.useMessage();
   const params = useParams();
-  const navigate = useNavigate();
 
   const [data, setData] = useState<IProductItem>(staticProduct);
   const [cartProduct, setCartProduct] = useState<IProductAddCart>();
@@ -121,7 +117,7 @@ const ProductDetail = () => {
     {
       key: "price",
       label: "Price",
-      children: `${formatInr(convertUsdToInr(Number(discountPrice)))} (Discount: ${data.discountPercentage}%)`,
+      children: `${convertUsdToInr(Number(discountPrice))} (Discount: ${data.discountPercentage}%)`,
     },
     {
       key: "rating",
@@ -179,26 +175,6 @@ const ProductDetail = () => {
     }
   };
 
-  const handleBackButton = () => {
-    navigate(-1);
-  };
-
-  const renderTitle = () => {
-    return (
-      <Flex align="center" gap="small">
-        <Button
-          type="text"
-          shape="circle"
-          icon={<ArrowLeftOutlined size={24} />}
-          style={{ padding: 0 }}
-          size="small"
-          onClick={handleBackButton}
-        />
-        <Typography>{data.title}</Typography>
-      </Flex>
-    );
-  };
-
   const handleAddToCart = async () => {
     if (cartProduct) {
       try {
@@ -235,7 +211,7 @@ const ProductDetail = () => {
   return (
     <div className="ProductDetailContainer">
       {contextHolder}
-      <Card title={renderTitle()} className="ProductCard">
+      <Card title={data.title} className="ProductCard">
         <Row gutter={[16, 16]} align="top">
           <Col xs={24} md={12} className="ImageWrapper">
             <Image.PreviewGroup>

@@ -57,6 +57,14 @@ export const getSingleProduct = (id: string) => {
   return api.get(`${EndPoints.Products}/${id}`);
 };
 
+export const getCartProducts = () => {
+  return api.get(EndPoints.Carts);
+};
+
+export const getCartProductsByUser = (id: number) => {
+  return api.get(`${EndPoints.Carts}/${id}`);
+};
+
 export const addNewProductToCard = (data: IProductAddCart) => {
   return api.post(EndPoints.CartsAdd, data);
 };

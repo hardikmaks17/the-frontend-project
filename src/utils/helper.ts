@@ -10,6 +10,19 @@ export const noDataFound = (item: string) => {
 };
 
 /**
+ * Formats a number as Indian Rupees with commas (e.g., ₹1,23,456).
+ * @param amount - Amount in INR
+ * @returns Formatted price string
+ */
+export function formatInr(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+/**
  * Converts USD to INR and rounds up to nearest integer.
  * @param usdValue - Amount in US dollars
  * @param exchangeRate - Optional exchange rate, defaults to 70
@@ -18,9 +31,9 @@ export const noDataFound = (item: string) => {
 export function convertUsdToInr(
   usdValue: number,
   exchangeRate: number = 70,
-): number {
+): string {
   const inrValue = usdValue * exchangeRate;
-  return Math.ceil(inrValue);
+  return formatInr(Math.ceil(inrValue));
 }
 
 /**
@@ -32,24 +45,11 @@ export function convertUsdToInr(
 export function getOriginalPriceInInr(
   actualPriceUsd: number,
   discountPercentage: number,
-): number {
+): string {
   // Calculate the original price in USD before discount
   const originalPriceUsd = actualPriceUsd / (1 - discountPercentage / 100);
   // Convert to INR and round up
   return convertUsdToInr(originalPriceUsd);
-}
-
-/**
- * Formats a number as Indian Rupees with commas (e.g., ₹1,23,456).
- * @param amount - Amount in INR
- * @returns Formatted price string
- */
-export function formatInr(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
 }
 
 /**

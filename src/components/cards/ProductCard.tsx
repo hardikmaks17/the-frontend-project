@@ -4,11 +4,7 @@ import { Card, Flex, Rate, Tag, Typography } from "antd";
 import type { IProductItem } from "types/api/products";
 
 // Utils
-import {
-  convertUsdToInr,
-  formatInr,
-  getOriginalPriceInInr,
-} from "@utils/helper";
+import { convertUsdToInr, getOriginalPriceInInr } from "@utils/helper";
 import { toTitleCase } from "@utils/string";
 import { useNavigate } from "react-router-dom";
 import { RoutePaths } from "@utils/routes";
@@ -58,12 +54,12 @@ const ProductCard = (props: IProductItem) => {
           </Flex>
           <Flex gap="small" align="flex-end" wrap>
             <Typography.Title level={4}>
-              {formatInr(convertUsdToInr(price))}
+              {convertUsdToInr(price)}
             </Typography.Title>
             <Flex>
               <Typography.Text>M.R.P:</Typography.Text>
               <Typography.Text delete>
-                {formatInr(getOriginalPriceInInr(price, discountPercentage))}
+                {getOriginalPriceInInr(price, discountPercentage)}
               </Typography.Text>
             </Flex>
             <Typography.Text>
