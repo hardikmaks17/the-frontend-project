@@ -68,3 +68,7 @@ export const getCartProductsByUser = (id: number) => {
 export const addNewProductToCard = (data: IProductAddCart) => {
   return api.post(EndPoints.CartsAdd, data);
 };
+
+export const removeCartProduct = (id: number) => {
+  return api.delete(`${EndPoints.Carts}/${id}`);
+};

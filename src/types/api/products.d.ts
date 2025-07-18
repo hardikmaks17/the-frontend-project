@@ -89,3 +89,23 @@ export interface IProductAddCart {
   userId: number;
   products: IProductItem[];
 }
+
+export interface ICartItem
+  extends Pick<
+    IProductItem,
+    "id" | "title" | "price" | "discountPercentage" | "thumbnail"
+  > {
+  quantity: number;
+  total: number;
+  discountedTotal: number;
+}
+
+export interface ICart {
+  id: number;
+  products: ICartItem[];
+  total: number;
+  discountedTotal: number;
+  userId: number;
+  totalProducts: number;
+  totalQuantity: number;
+}

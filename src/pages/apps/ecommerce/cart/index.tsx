@@ -20,7 +20,7 @@ const Index = () => {
   const [data, setData] = useState<ICart>();
   const [loading, setLoading] = useState<boolean>(true);
 
-  const USER_ID = 1;
+  const USER_ID = 18;
 
   const fetchCartProducts = async () => {
     const response = await getCartProductsByUser(USER_ID);
@@ -40,7 +40,7 @@ const Index = () => {
 
   useEffect(() => {
     fetchCartProducts();
-  }, []);
+  }, [USER_ID]);
 
   return (
     <Flex vertical flex={1}>

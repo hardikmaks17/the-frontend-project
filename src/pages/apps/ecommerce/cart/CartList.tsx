@@ -1,4 +1,4 @@
-import { convertUsdToInr } from "@utils/helper";
+import { useState } from "react";
 import {
   Card,
   Row,
@@ -10,29 +10,19 @@ import {
   Flex,
   InputNumber,
   Button,
+  message,
 } from "antd";
-import { useState } from "react";
 
-export interface Product {
-  id: number;
-  title: string;
-  price: number;
-  quantity: number;
-  total: number;
-  discountPercentage: number;
-  discountedTotal: number;
-  thumbnail: string;
-}
+// Types
+import type { ICart, ICartItem } from "types/api/products";
 
-export interface ICart {
-  id: number;
-  products: Product[];
-  total: number;
-  discountedTotal: number;
-  userId: number;
-  totalProducts: number;
-  totalQuantity: number;
-}
+// Apis
+import { removeCartProduct } from "@api/products";
+
+// Utils
+import { Status } from "@utils/constants";
+import { convertUsdToInr } from "@utils/helper";
+import messages from "@utils/messages";
 
 interface ICartList {
   data: ICart;
@@ -60,8 +50,21 @@ const CartList = (props: ICartList) => {
     );
   };
 
-  const handleRemove = (productId: number) => {
-    console.log("Remove clicked for product:", productId);
+  const handleRemove = async (productId: number) => {
+    try {
+      const response = await removeCartProduct(productId);
+      if (response.status === Status.Success) {
+        message.success(messages.api.success.deleted(messages.labels.product));
+      } else {
+        message.error(response.statusText);
+      }
+    } catch (error: any) {
+      message.error(
+        productId <= 50
+          ? error.response.data.message
+          : messages.validations.static.apiLimitation,
+      );
+    }
   };
 
   const getColumns = () => [
@@ -69,7 +72,7 @@ const CartList = (props: ICartList) => {
       title: "Product",
       dataIndex: "title",
       key: "title",
-      render: (text: string, record: Product) => (
+      render: (text: string, record: ICartItem) => (
         <Flex align="center" gap="middle">
           <Image src={record.thumbnail} alt={text} className="Thumbnail" />
           <Typography.Paragraph className="ProductTitle">
@@ -88,7 +91,7 @@ const CartList = (props: ICartList) => {
       title: "Qty",
       dataIndex: "quantity",
       key: "quantity",
-      render: (_: number, record: Product) => (
+      render: (_: number, record: ICartItem) => (
         <InputNumber
           min={1}
           value={quantities[record.id]}
@@ -118,7 +121,7 @@ const CartList = (props: ICartList) => {
     {
       title: "Action",
       key: "action",
-      render: (_: any, record: Product) => (
+      render: (_: any, record: ICartItem) => (
         <Flex gap="small">
           <Button
             color="blue"
