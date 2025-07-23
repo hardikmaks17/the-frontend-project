@@ -14,6 +14,11 @@
         }
       }
     }
+    .ant-layout-sider-children {
+      .ant-menu-root {
+        border-inline-end: none;
+      }
+    }
   }
   .ant-layout-footer {
     border-top: 1px solid variables.$color-divider;
