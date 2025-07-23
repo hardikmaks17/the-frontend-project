@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Divider, Flex, Image, Layout, Menu } from "antd";
+import { Flex, Image, Layout, Menu } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 // Types
@@ -53,8 +53,8 @@ const AdminSider = () => {
             <Image
               src={
                 collapsed
-                  ? "/assets/favicon/favicon.svg"
-                  : "/assets/brand-kit/noBgWhite.png"
+                  ? "/assets/brand-kit/logo.svg"
+                  : "/assets/brand-kit/noBgBlack.png"
               }
               alt="logo"
               preview={false}
@@ -64,9 +64,7 @@ const AdminSider = () => {
           </Link>
         </Flex>
       </Layout.Header>
-      <Divider style={{ backgroundColor: "white", marginBlock: "0 8px" }} />
       <Menu
-        theme="dark"
         mode="inline"
         items={items}
         onClick={onClick}

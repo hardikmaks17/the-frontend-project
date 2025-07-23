@@ -4,11 +4,12 @@ const theme = {
   },
   components: {
     Layout: {
-      bodyBg: "#ffffff",
-      headerBg: "#f5f5f5",
-      siderBg: "#f5f5f5",
+      headerBg: "#ffffff",
+      siderBg: "#ffffff",
+      footerBg: "#ffffff",
       headerPadding: "0 20px",
       footerPadding: 20,
+      colorBgLayout: "#f5f5f5",
     },
     Divider: {
       colorSplit: "#d3d3d3",

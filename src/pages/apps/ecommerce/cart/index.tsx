@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Empty, Flex, message, Skeleton } from "antd";
 
 // Types
-import type { ICart } from "./CartList";
+import type { ICart } from "types/api/products";
 
 // Apis
 import { getCartProductsByUser } from "@api/products";

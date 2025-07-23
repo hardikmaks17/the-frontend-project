@@ -1,5 +1,25 @@
 @use "variables";
 
+.ant-layout {
+  .ant-layout-header {
+    border-bottom: 1px solid variables.$color-divider;
+  }
+  .ant-layout-sider {
+    &.ant-layout-sider-dark {
+      &.ant-layout-sider-has-trigger {
+        .ant-layout-sider-trigger {
+          color: inherit;
+          background-color: transparent;
+          border-top: 1px solid variables.$color-divider;
+        }
+      }
+    }
+  }
+  .ant-layout-footer {
+    border-top: 1px solid variables.$color-divider;
+  }
+}
+
 .ant-rate-star {
   .anticon {
     svg {

@@ -1,4 +1,4 @@
-import { theme, Layout, Breadcrumb, Divider } from "antd";
+import { theme, Layout, Breadcrumb } from "antd";
 import { Outlet } from "react-router-dom";
 
 // Types
@@ -38,7 +38,6 @@ const AdminLayout = (props: IAdminLayout) => {
             {children || <Outlet />}
           </div>
         </Layout.Content>
-        <Divider style={{ marginBlock: 0 }} />
         <AdminFooter />
       </Layout>
     </Layout>
