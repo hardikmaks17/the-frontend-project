@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Divider, Flex, message, Pagination, Typography } from "antd";
+import Search from "antd/es/input/Search";
 
 // Types
 import type { PaginationProps, RadioProps } from "antd";
@@ -16,145 +17,113 @@ import {
 import { Status } from "@utils/constants";
 import { tablePageSizeOptions, tableShowTotal } from "@utils/table";
 import { parseSortValue } from "@utils/helper";
+import messages from "@utils/messages";
 
 // Components
 import ProductList from "./ProductList";
 import ProductFilterSidebar from "./ProductFilterSidebar";
-import Search from "antd/es/input/Search";
 
-const tableDefaultPageSize = 30;
+const defaultPageSize = 30;
 
 const Index = () => {
   const [messageApi, contextHolder] = message.useMessage();
   const [data, setData] = useState<IProductItem[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [total, setTotal] = useState<number>(0);
-  const [limit, setLimit] = useState<number>(tableDefaultPageSize);
-  const [skip, setSkip] = useState<number>(0);
-  const [pageSize, setPageSize] = useState<number>(tableDefaultPageSize);
+  const [pageSize, setPageSize] = useState<number>(defaultPageSize);
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [sortByWithOrder, setSortByWithOrder] = useState<IProductSortBy>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [searchProduct, setSearchProduct] = useState<string>("");
 
-  const fetchAllProducts = async () => {
-    const { order, sortBy } = parseSortValue(sortByWithOrder);
-    const response = await getFilteredProducts({
-      limit,
-      skip,
-      order: order,
-      sortBy: sortBy,
-    });
-    try {
-      if (response.status === Status.Success) {
-        setData(response.data.products);
-        setTotal(response.data.total);
-        setLimit(response.data.limit);
-        setSkip(response.data.skip);
-      } else {
-        messageApi.error(response.statusText);
-      }
-    } catch (error: any) {
-      messageApi.error({
-        content: error.response.data.message,
-      });
+  const skip = (currentPage - 1) * pageSize;
+
+  const handleApiResponse = (response: any) => {
+    if (response.status === Status.Success) {
+      setData(response.data.products);
+      setTotal(response.data.total);
+    } else {
+      messageApi.error(response.statusText);
     }
-    setLoading(false);
   };
 
-  const fetchProductsByCategory = async () => {
-    const { order, sortBy } = parseSortValue(sortByWithOrder);
-    const response = await getProductsByCategory({
-      category: selectedCategory,
-      limit,
-      skip,
-      order,
-      sortBy,
-    });
-    try {
-      if (response.status === Status.Success) {
-        setData(response.data.products);
-        setTotal(response.data.total);
-        setLimit(response.data.limit);
-        setSkip(response.data.skip);
-      } else {
-        messageApi.error(response.statusText);
+  useEffect(() => {
+    const fetchData = async () => {
+      const { order, sortBy } = parseSortValue(sortByWithOrder);
+      setLoading(true);
+      try {
+        let response;
+        if (searchProduct) {
+          response = await getSearchProduct({
+            limit: pageSize,
+            skip,
+            order,
+            sortBy,
+            search: searchProduct,
+          });
+        } else if (selectedCategory) {
+          response = await getProductsByCategory({
+            category: selectedCategory,
+            limit: pageSize,
+            skip,
+            order,
+            sortBy,
+          });
+        } else {
+          response = await getFilteredProducts({
+            limit: pageSize,
+            skip,
+            order,
+            sortBy,
+          });
+        }
+        handleApiResponse(response);
+      } catch (error: any) {
+        messageApi.error(
+          error?.response?.data?.message || messages.api.failure.default,
+        );
+      } finally {
+        setLoading(false);
       }
-    } catch (error: any) {
-      messageApi.error({
-        content: error.response.data.message,
-      });
+    };
+
+    fetchData();
+  }, [pageSize, skip, selectedCategory, sortByWithOrder, searchProduct]);
+
+  const handleTableChange: PaginationProps["onChange"] = (page, size) => {
+    if (size !== pageSize) {
+      setPageSize(size);
+      setCurrentPage(1);
+    } else {
+      setCurrentPage(page);
     }
-    setLoading(false);
-  };
-
-  const handleTableOnChange: PaginationProps["onChange"] = (page, pageSize) => {
-    setLimit(pageSize);
-    setSkip(pageSize * (page - 1));
-  };
-
-  const handleTableOnShowSizeChange: PaginationProps["onShowSizeChange"] = (
-    _current,
-    size,
-  ) => {
-    setPageSize(size);
-    setLimit(size);
   };
 
   const handleSortBy = (value: string) => {
     setSortByWithOrder(value);
+    setCurrentPage(1);
   };
 
   const handleSelectedCategory: RadioProps["onChange"] = (event) => {
     setSelectedCategory(event.target.value);
-  };
-
-  const fetchSearchProduct = async () => {
-    setLimit(tableDefaultPageSize);
-    const { order, sortBy } = parseSortValue(sortByWithOrder);
-    try {
-      const response = await getSearchProduct({
-        limit,
-        skip,
-        order: order,
-        sortBy: sortBy,
-        search: searchProduct,
-      });
-      if (response.status === Status.Success) {
-        setData(response.data.products);
-        setTotal(response.data.total);
-        setLimit(response.data.limit);
-        setSkip(response.data.skip);
-      } else {
-        message.error(response.statusText);
-      }
-    } catch (error: any) {
-      message.error(error.response.data.message);
+    setCurrentPage(1);
+    if (searchProduct) {
+      setSearchProduct("");
     }
   };
 
   const handleSearchProduct = (value: string) => {
-    setSearchProduct(value);
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    setSelectedCategory("");
+    setSearchProduct(trimmed);
+    setCurrentPage(1);
   };
 
   const handleSearchReset = () => {
     setSearchProduct("");
-    setLimit(tableDefaultPageSize);
-    setSkip(0);
+    setCurrentPage(1);
   };
-
-  useEffect(() => {
-    if (!searchProduct) {
-      if (selectedCategory) {
-        fetchProductsByCategory();
-      } else {
-        fetchAllProducts();
-      }
-    }
-  }, [limit, skip, selectedCategory, sortByWithOrder]);
-
-  useEffect(() => {
-    fetchSearchProduct();
-  }, [searchProduct]);
 
   return (
     <Flex vertical flex={1}>
@@ -163,10 +132,6 @@ const Index = () => {
         <Typography.Title>Product List</Typography.Title>
         <Search
           placeholder="Search product"
-          // value={searchProduct}
-          // onChange={(e) => {
-          //   setSearchProduct(e.target.value);
-          // }}
           onSearch={handleSearchProduct}
           onClear={handleSearchReset}
           style={{ maxWidth: 300 }}
@@ -185,14 +150,16 @@ const Index = () => {
           <ProductList data={data} loading={loading} />
           <Divider />
           <Pagination
+            showSizeChanger
+            current={currentPage}
             total={total}
             pageSize={pageSize}
-            defaultPageSize={tableDefaultPageSize}
             pageSizeOptions={tablePageSizeOptions}
-            showSizeChanger={true}
-            onChange={handleTableOnChange}
-            onShowSizeChange={handleTableOnShowSizeChange}
-            showTotal={() => tableShowTotal(total, [skip + 1, skip + limit])}
+            onChange={handleTableChange}
+            onShowSizeChange={handleTableChange}
+            showTotal={() =>
+              tableShowTotal(total, [skip + 1, skip + (data?.length ?? 0)])
+            }
           />
         </Flex>
       </Flex>
