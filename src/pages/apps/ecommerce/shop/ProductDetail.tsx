@@ -20,7 +20,11 @@ import { useParams } from "react-router-dom";
 
 // Types
 import type { DescriptionsProps } from "antd";
-import type { IProductAddCart, IProductItem } from "types/api/products";
+import type {
+  ICartItem,
+  IProductAddCart,
+  IProductItem,
+} from "types/api/products";
 
 // Apis
 import { addNewProductToCard, getSingleProduct } from "@api/products";
@@ -95,6 +99,7 @@ const ProductDetail = () => {
   const [data, setData] = useState<IProductItem>(staticProduct);
   const [cartProduct, setCartProduct] = useState<IProductAddCart>();
   const [quantity, setQuantity] = useState<number>(1);
+  const [sessionCart, setSessionCart] = useState<ICartItem[]>([]);
 
   const USER_ID = 1;
 
@@ -180,6 +185,7 @@ const ProductDetail = () => {
       try {
         const response = await addNewProductToCard(cartProduct);
         if (response.status === Status.SuccessPost) {
+          updateSessionCart(cartProduct.products[0]);
           messageApi.success(
             messages.api.success.addedCart(messages.labels.product),
           );
@@ -196,6 +202,36 @@ const ProductDetail = () => {
     setQuantity(Math.max(1, val ?? 1));
   };
 
+  const updateSessionCart = (product: IProductItem) => {
+    const quantityProduct = product.quantity ?? 1;
+    const totalProduct = product.price * quantityProduct;
+    const discountedTotalProduct =
+      totalProduct * (1 - product.discountPercentage / 100);
+    const updatedProduct: ICartItem = {
+      ...product,
+      quantity: quantityProduct,
+      total: totalProduct,
+      discountedTotal: Number(discountedTotalProduct.toFixed(2)),
+    };
+
+    if (sessionCart.length > 0) {
+      setSessionCart((prevItems) => {
+        const index = prevItems.findIndex(
+          (item) => item.id === updatedProduct.id,
+        );
+        if (index !== -1) {
+          return prevItems.map((item, i) =>
+            i === index ? { ...item, ...updatedProduct } : item,
+          );
+        } else {
+          return [...prevItems, updatedProduct];
+        }
+      });
+    } else {
+      setSessionCart([updatedProduct]);
+    }
+  };
+
   useEffect(() => {
     const productWithQuantity = { ...data, quantity };
     setCartProduct({
@@ -203,6 +239,26 @@ const ProductDetail = () => {
       products: [productWithQuantity],
     });
   }, [quantity, data]);
+
+  useEffect(() => {
+    const isCartAvailable = window.sessionStorage.getItem("cart");
+    if (isCartAvailable) {
+      const cartItems: ICartItem[] = JSON.parse(isCartAvailable);
+      setSessionCart(cartItems);
+      const currentProductInCart = cartItems.find(
+        (item) => item.id === data.id,
+      );
+      if (currentProductInCart && currentProductInCart.quantity) {
+        setQuantity(currentProductInCart.quantity);
+      }
+    }
+  }, [data.id]);
+
+  useEffect(() => {
+    if (sessionCart.length > 0) {
+      window.sessionStorage.setItem("cart", JSON.stringify(sessionCart));
+    }
+  }, [sessionCart]);
 
   useEffect(() => {
     fetchSingleProduct();

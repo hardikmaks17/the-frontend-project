@@ -4,6 +4,7 @@ import type {
   IProductOrder,
   IProductSortBy,
 } from "types/api/products";
+import type { RoutePaths } from "./routes";
 
 export const noDataFound = (item: string) => {
   return `No ${item} to show`;
@@ -90,4 +91,23 @@ export const buildProductQueryParams = (props: IProductFilters) => {
   if (search) params.append("q", search);
 
   return params;
+};
+
+/**
+ * Replaces the `:id` parameter in a route path with the actual numeric ID.
+ *
+ * @param route - A route path string containing the `:id` placeholder (e.g., "/product/:id")
+ * @param id - The numeric ID to replace `:id` with
+ * @returns A new string path with the `:id` replaced by the given ID
+ *
+ * @example
+ * getPathWithId("/product/:id", 42); // returns "/product/42"
+ */
+export const getPathWithId = (route: RoutePaths, id: number): string => {
+  if (!route.includes(":id")) {
+    console.error(
+      `Warning: Route "${route}" does not contain ":id" placeholder.`,
+    );
+  }
+  return route.replace(":id", String(id));
 };

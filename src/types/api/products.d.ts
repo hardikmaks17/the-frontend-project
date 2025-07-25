@@ -103,9 +103,9 @@ export interface ICartItem
 export interface ICart {
   id: number;
   products: ICartItem[];
-  total: number;
-  discountedTotal: number;
+  // total: number;
+  // discountedTotal: number;
   userId: number;
-  totalProducts: number;
-  totalQuantity: number;
+  // totalProducts: number;
+  // totalQuantity: number;
 }

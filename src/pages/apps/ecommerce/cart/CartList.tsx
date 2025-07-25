@@ -1,4 +1,4 @@
-import { useState } from "react";
+// import { useState } from "react";
 import {
   Card,
   Row,
@@ -8,63 +8,64 @@ import {
   Divider,
   Image,
   Flex,
-  InputNumber,
+  // InputNumber,
   Button,
-  message,
 } from "antd";
 
 // Types
 import type { ICart, ICartItem } from "types/api/products";
 
-// Apis
-import { removeCartProduct } from "@api/products";
-
 // Utils
-import { Status } from "@utils/constants";
-import { convertUsdToInr } from "@utils/helper";
-import messages from "@utils/messages";
+import { convertUsdToInr, getPathWithId } from "@utils/helper";
+import { Link } from "react-router-dom";
+import { RoutePaths } from "@utils/routes";
 
-interface ICartList {
+export interface ICartList {
   data: ICart;
+  handleCartRemoveItem: (productId: ICart["id"]) => void;
 }
 
 const CartList = (props: ICartList) => {
-  const { data } = props;
+  const { data, handleCartRemoveItem } = props;
 
-  const [quantities, setQuantities] = useState<Record<number, number>>(
-    Object.fromEntries(data.products.map((p) => [p.id, p.quantity])),
-  );
+  // const [quantities, setQuantities] = useState<Record<number, number>>(
+  //   Object.fromEntries(data.products.map((p) => [p.id, p.quantity])),
+  // );
 
-  const handleQuantityChange = (productId: number, value: number | null) => {
-    if (value && value > 0) {
-      setQuantities((prev) => ({ ...prev, [productId]: value }));
-    }
-  };
+  // const handleQuantityChange = (productId: number, value: number | null) => {
+  //   if (value && value > 0) {
+  //     setQuantities((prev) => ({ ...prev, [productId]: value }));
+  //   }
+  // };
 
-  const handleUpdate = (productId: number) => {
-    console.log(
-      "Update clicked for product:",
-      productId,
-      "new quantity:",
-      quantities[productId],
+  // const handleUpdate = (productId: number) => {
+  //   console.log(
+  //     "Update clicked for product:",
+  //     productId,
+  //     "new quantity:",
+  //     quantities[productId],
+  //   );
+  // };
+
+  const getTotalQuantities = () => {
+    return data.products.reduce(
+      (sum, product) => sum + (product.quantity || 0),
+      0,
     );
   };
 
-  const handleRemove = async (productId: number) => {
-    try {
-      const response = await removeCartProduct(productId);
-      if (response.status === Status.Success) {
-        message.success(messages.api.success.deleted(messages.labels.product));
-      } else {
-        message.error(response.statusText);
-      }
-    } catch (error: any) {
-      message.error(
-        productId <= 50
-          ? error.response.data.message
-          : messages.validations.static.apiLimitation,
-      );
-    }
+  const getTotal = () => {
+    return data.products.reduce(
+      (sum, product) => sum + (product.total || 0),
+      0,
+    );
+  };
+
+  const getDiscountedTotal = () => {
+    return data.products.reduce(
+      (sum, product) => sum + (product.discountedTotal || 0),
+      0,
+    );
   };
 
   const getColumns = () => [
@@ -75,9 +76,12 @@ const CartList = (props: ICartList) => {
       render: (text: string, record: ICartItem) => (
         <Flex align="center" gap="middle">
           <Image src={record.thumbnail} alt={text} className="Thumbnail" />
-          <Typography.Paragraph className="ProductTitle">
+          <Link
+            to={getPathWithId(RoutePaths.ECOMMERCE_PRODUCT, record.id)}
+            className="ProductTitle"
+          >
             {text}
-          </Typography.Paragraph>
+          </Link>
         </Flex>
       ),
     },
@@ -91,14 +95,15 @@ const CartList = (props: ICartList) => {
       title: "Qty",
       dataIndex: "quantity",
       key: "quantity",
-      render: (_: number, record: ICartItem) => (
-        <InputNumber
-          min={1}
-          value={quantities[record.id]}
-          onChange={(value) => handleQuantityChange(record.id, value)}
-          className="QuantityInput"
-        />
-      ),
+      render: (quantity: number) => quantity,
+      // render: (_: number, record: ICartItem) => (
+      //   <InputNumber
+      //     min={1}
+      //     value={quantities[record.id]}
+      //     onChange={(value) => handleQuantityChange(record.id, value)}
+      //     className="QuantityInput"
+      //   />
+      // ),
     },
     {
       title: "Total",
@@ -124,17 +129,9 @@ const CartList = (props: ICartList) => {
       render: (_: any, record: ICartItem) => (
         <Flex gap="small">
           <Button
-            color="blue"
-            variant="filled"
-            onClick={() => handleUpdate(record.id)}
-            size="small"
-          >
-            Update
-          </Button>
-          <Button
             color="red"
             variant="filled"
-            onClick={() => handleRemove(record.id)}
+            onClick={() => handleCartRemoveItem(record.id)}
             size="small"
           >
             Remove
@@ -156,9 +153,9 @@ const CartList = (props: ICartList) => {
           </Col>
           <Col>
             <Typography.Text strong>Total Products:</Typography.Text>{" "}
-            {data.totalProducts} &nbsp;|&nbsp;
+            {data.products.length} &nbsp;|&nbsp;
             <Typography.Text strong>Total Quantity:</Typography.Text>{" "}
-            {data.totalQuantity}
+            {getTotalQuantities()}
           </Col>
         </Row>
         <Table
@@ -172,9 +169,9 @@ const CartList = (props: ICartList) => {
         <Row justify="end" className="SummaryRow">
           <Col>
             <Typography.Text strong>Total:</Typography.Text>{" "}
-            {convertUsdToInr(data.total)} <br />
+            {convertUsdToInr(getTotal())} <br />
             <Typography.Text strong>Discounted Total:</Typography.Text>{" "}
-            {convertUsdToInr(data.discountedTotal)}
+            {convertUsdToInr(getDiscountedTotal())}
           </Col>
         </Row>
       </Card>

@@ -59,6 +59,7 @@
 }
 
 .ProductDetailContainer {
+  flex-grow: 1;
   .ProductCard {
     background-color: white;
     .ant-card-head {
@@ -124,7 +125,6 @@
 }
 
 .ProductCartContainer {
-  padding: 24px;
   .CartCard {
     margin-bottom: 24px;
   }
