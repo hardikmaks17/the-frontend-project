@@ -1,0 +1,147 @@
+@use "common/variables";
+@use "common/mixins";
+
+.EcommerceLayout {
+  .EHeader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid variables.$color-divider;
+  }
+  .ESider {
+    padding: variables.$spacing-md;
+    border-right: 1px solid variables.$color-divider;
+  }
+  .EContent {
+    margin: variables.$spacing-md;
+    padding: variables.$spacing-md;
+    border-radius: variables.$border-md;
+    background-color: variables.$color-paper;
+  }
+  .EFooter {
+    text-align: center;
+    border-top: 1px solid variables.$color-divider;
+  }
+}
+
+.Component_ProductCard {
+  .ant-card-meta-title {
+    @include mixins.max-line(1);
+  }
+}
+
+.ProductFilterSidebar-Parent {
+  .ProductFilterSidebar {
+    position: sticky;
+    top: 0;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 8px;
+    &__Title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    &__PriceInputs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+
+      span {
+        margin: 0 8px;
+      }
+    }
+    .ant-select {
+      width: 100%;
+    }
+  }
+}
+
+.ProductDetailContainer {
+  flex-grow: 1;
+  .ProductCard {
+    background-color: white;
+    .ant-card-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: white;
+    }
+    .ant-card-body {
+      .ImageWrapper {
+        position: sticky;
+        top: 56px;
+        z-index: 1;
+        background-color: white;
+        .ant-image {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  .Description {
+    margin-bottom: 16px;
+  }
+
+  .TagList {
+    margin-bottom: 16px;
+  }
+
+  .AvailabilityBadge {
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .Descriptions {
+    margin-top: 16px;
+  }
+
+  .ReviewsSection {
+    margin-top: 32px;
+  }
+
+  .ReviewerName {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+
+  .ReviewDate {
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  .ImageGallery {
+    margin-top: 8px;
+  }
+
+  .MainImage {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+}
+
+.ProductCartContainer {
+  .CartCard {
+    margin-bottom: 24px;
+  }
+  .CartHeader {
+    margin-bottom: 16px;
+  }
+  .Thumbnail {
+    width: 80px;
+    min-width: 80px;
+    border-radius: 4px;
+    object-fit: contain;
+    border: 1px solid #eee;
+  }
+  .ProductTitle {
+    font-weight: 500;
+  }
+  .SummaryRow {
+    text-align: right;
+  }
+}

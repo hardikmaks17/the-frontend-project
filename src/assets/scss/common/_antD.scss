@@ -1,0 +1,55 @@
+@use "variables";
+
+.ant-layout {
+  .ant-layout-header {
+    border-bottom: 1px solid variables.$color-divider;
+  }
+  .ant-layout-sider {
+    &.ant-layout-sider-dark {
+      &.ant-layout-sider-has-trigger {
+        .ant-layout-sider-trigger {
+          color: inherit;
+          background-color: transparent;
+          border-top: 1px solid variables.$color-divider;
+        }
+      }
+    }
+    .ant-layout-sider-children {
+      .ant-menu-root {
+        border-inline-end: none;
+      }
+    }
+  }
+  .ant-layout-footer {
+    border-top: 1px solid variables.$color-divider;
+  }
+}
+
+.ant-rate-star {
+  .anticon {
+    svg {
+      max-width: unset;
+    }
+  }
+}
+
+.ant-typography {
+  i {
+    font-style: italic;
+  }
+}
+
+.ant-radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ant-checkbox-group {
+  flex-direction: column;
+}
+
+.ant-card {
+  .ant-card-head {
+    border-color: variables.$color-divider;
+  }
+}

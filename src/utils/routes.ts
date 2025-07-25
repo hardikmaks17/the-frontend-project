@@ -1,14 +1,19 @@
 export enum RoutePaths {
-  INDEX = "",
+  INDEX = "/",
   FOURZEROFOUR = "*",
   UNAUTHORIZED = "/unauthorized",
-  DASHBOARD = "/dashboard",
-  LOGIN = "/login",
-  REGISTER = "/register",
-  FORGOT_PASSWORD = "/forgot-password",
-  RESET_PASSWORD = "/reset-password/:token",
-  SETTINGS = "/settings",
-  SETTINGS_PROFILE = "/settings/profile",
+  DASHBOARD = "/admin/dashboard",
+  LOGIN = "/admin/login",
+  REGISTER = "/admin/register",
+  FORGOT_PASSWORD = "/admin/forgot-password",
+  RESET_PASSWORD = "/admin/reset-password/:token",
+  SETTINGS = "/admin/settings",
+  SETTINGS_PROFILE = "/admin/settings/profile",
+  QUOTES = "/admin/quotes",
+  TODOS = "/admin/todos",
+  ECOMMERCE = "/app/ecommerce",
+  ECOMMERCE_PRODUCT = "/app/ecommerce/product/:id",
+  ECOMMERCE_CART = "/app/ecommerce/cart",
 }
 
 export enum RouteTitles {
@@ -22,6 +27,11 @@ export enum RouteTitles {
   RESET_PASSWORD = "Reset Password",
   SETTINGS = "Settings",
   SETTINGS_PROFILE = "Profile Settings",
+  QUOTES = "Quotes",
+  TODOS = "Todos",
+  ECOMMERCE = "Ecommerce",
+  ECOMMERCE_PRODUCT = "Product Detail",
+  ECOMMERCE_CART = "Cart",
 }
 
 export const AppRoutes = {
@@ -52,5 +62,25 @@ export const AppRoutes = {
   SETTINGS_PROFILE: {
     path: RoutePaths.SETTINGS_PROFILE,
     title: RouteTitles.SETTINGS_PROFILE,
+  },
+  QUOTES: {
+    path: RoutePaths.QUOTES,
+    title: RouteTitles.QUOTES,
+  },
+  TODOS: {
+    path: RoutePaths.TODOS,
+    title: RouteTitles.TODOS,
+  },
+  ECOMMERCE: {
+    path: RoutePaths.ECOMMERCE,
+    title: RouteTitles.ECOMMERCE,
+  },
+  ECOMMERCE_PRODUCT: {
+    path: RoutePaths.ECOMMERCE_PRODUCT,
+    title: RouteTitles.ECOMMERCE_PRODUCT,
+  },
+  ECOMMERCE_CART: {
+    path: RoutePaths.ECOMMERCE_CART,
+    title: RouteTitles.ECOMMERCE_CART,
   },
 };
