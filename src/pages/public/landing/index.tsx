@@ -13,6 +13,10 @@ interface MenuItem {
 
 const apps: MenuItem[] = [
   {
+    title: RouteTitles.LOGIN,
+    route: RoutePaths.LOGIN,
+  },
+  {
     title: RouteTitles.DASHBOARD,
     route: RoutePaths.DASHBOARD,
   },
@@ -28,7 +32,11 @@ const LandingPage = () => {
       <ComingSoon page="Landing Page" />
       <Flex gap="small">
         {apps.map((app) => {
-          return <Button href={app.route}>{app.title}</Button>;
+          return (
+            <Button key={app.route} href={app.route}>
+              {app.title}
+            </Button>
+          );
         })}
       </Flex>
     </Flex>
