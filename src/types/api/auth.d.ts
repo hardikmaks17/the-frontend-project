@@ -4,6 +4,14 @@ export interface IAuthLogin {
   expiresInMins?: number;
 }
 
+export interface IAuthSignup {
+  username: string;
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
 export interface IAuthLoginResponse {
   accessToken: string;
   refreshToken: string;

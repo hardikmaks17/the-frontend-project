@@ -1,34 +1,49 @@
 import React from "react";
-import { Form, Input, Button, Typography, Card } from "antd";
+import { Form, Input, Button, Typography, Card, message } from "antd";
 import { MailOutlined, LockOutlined, UserOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+// Types
+import type { IAuthSignup } from "types/api/auth";
 
 // Assets
 import "@assets/scss/auth.scss";
 
 // Utils
 import { AppRoutes } from "@utils/routes";
+import { signupUser } from "@api/auth";
+import { Status } from "@utils/constants";
+import messages from "@utils/messages";
 
 const { Title } = Typography;
-
-interface SignupFormValues {
-  fullName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
 
 interface SignupPageProps {
   onLoginClick?: () => void;
 }
 
 const SignupPage: React.FC<SignupPageProps> = ({ onLoginClick }) => {
-  const [form] = Form.useForm<SignupFormValues>();
+  const [form] = Form.useForm<IAuthSignup>();
+  const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
 
-  const onFinish = (values: SignupFormValues) => {
-    console.log("Signup form submitted:", values);
-    // Handle signup logic here
+  const onFinish = async (values: IAuthSignup) => {
+    const { confirmPassword, ...data } = values;
+    try {
+      const response = await signupUser(data);
+      if (response.status === Status.SuccessPost) {
+        messageApi.success(messages.api.success.created(messages.labels.user));
+        navigate(AppRoutes.LOGIN.path);
+      } else {
+        messageApi.error(messages.api.failure.default);
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        messageApi.error(error.response?.data?.message);
+      } else {
+        messageApi.error(messages.api.failure.default);
+      }
+    }
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -44,6 +59,7 @@ const SignupPage: React.FC<SignupPageProps> = ({ onLoginClick }) => {
 
   return (
     <div className="SignupPage">
+      {contextHolder}
       <div className="FormContainer">
         <Card className="SignupCard">
           <div className="SignupHeader">
@@ -62,6 +78,27 @@ const SignupPage: React.FC<SignupPageProps> = ({ onLoginClick }) => {
             layout="vertical"
             size="large"
           >
+            <Form.Item
+              name="username"
+              label="Username"
+              rules={[
+                {
+                  required: true,
+                  message: "Please input your username!",
+                },
+                {
+                  min: 3,
+                  message: "Username must be at least 3 characters long!",
+                },
+              ]}
+            >
+              <Input
+                prefix="@"
+                placeholder="Enter your username"
+                className="UsernameInput"
+                autoComplete="username"
+              />
+            </Form.Item>
             <Form.Item
               name="fullName"
               label="Full Name"
@@ -124,6 +161,7 @@ const SignupPage: React.FC<SignupPageProps> = ({ onLoginClick }) => {
               <Input.Password
                 prefix={<LockOutlined />}
                 placeholder="Create a strong password"
+                autoComplete="new-password"
               />
             </Form.Item>
 
@@ -149,6 +187,7 @@ const SignupPage: React.FC<SignupPageProps> = ({ onLoginClick }) => {
               <Input.Password
                 prefix={<LockOutlined />}
                 placeholder="Confirm your password"
+                autoComplete="new-password"
               />
             </Form.Item>
 

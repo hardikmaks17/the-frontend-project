@@ -1,6 +1,6 @@
 import React from "react";
 import { Form, Input, Button, Typography, Card, message } from "antd";
-import { UserOutlined, LockOutlined } from "@ant-design/icons";
+import { LockOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -34,8 +34,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
       if (response.status === Status.Success) {
         const data: IAuthLoginResponse = response.data;
         window.localStorage.setItem(TOKEN_KEY, data.accessToken);
-        messageApi.success("User logged in successfully");
+        messageApi.success(messages.api.success.logged(messages.labels.user));
         navigate(AppRoutes.DASHBOARD.path);
+      } else {
+        messageApi.error(messages.api.failure.default);
       }
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -92,7 +94,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
               ]}
             >
               <Input
-                prefix={<UserOutlined className="InputIcon" />}
+                prefix="@"
                 placeholder="Enter your username"
                 className="UsernameInput"
                 autoComplete="username"
