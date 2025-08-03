@@ -4,12 +4,16 @@ import { Navigate } from "react-router-dom";
 import type { IRouteGuard } from "types/index";
 
 // Hooks
-import { isAuthenticated } from "@hooks/useAuth";
+import { useAuth } from "@hooks/useAuth";
+
+// Utils
+import { RoutePaths } from "@utils/routes";
 
 const GuestGuard = ({ children }: IRouteGuard) => {
-  if (isAuthenticated()) {
-    // Redirect to dashboard if already authenticated
-    return <Navigate to="/dashboard" replace />;
+  const { isAuthenticated } = useAuth();
+
+  if (isAuthenticated) {
+    return <Navigate to={RoutePaths.INDEX} replace />;
   }
 
   return <>{children}</>;
