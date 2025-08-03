@@ -1,17 +1,21 @@
-// import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 
 // Types
 import type { IRouteGuard } from "types/index";
 
 // Hooks
-// import { isAuthenticated } from "@hooks/useAuth";
+import { useAuth } from "@hooks/useAuth";
+
+// Utils
+import { RoutePaths } from "@utils/routes";
 
 const AuthGuard = ({ children }: IRouteGuard) => {
-  // @TODO:: handle auth logic
-  // if (!isAuthenticated()) {
-  //   // Redirect to login if not authenticated
-  //   return <Navigate to="/login" replace />;
-  // }
+  const { isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Navigate to={RoutePaths.INDEX} replace />;
+  }
+
   return <>{children}</>;
 };
 

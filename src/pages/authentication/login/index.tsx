@@ -7,13 +7,18 @@ import axios from "axios";
 // Types
 import type { IAuthLogin, IAuthLoginResponse } from "types/api/auth";
 
+// Hooks
+import { useAuth } from "@hooks/useAuth";
+
+// Apis
+import { loginUser } from "@api/auth";
+
 // Assets
 import "@assets/scss/auth.scss";
 
 // Utils
 import { AppRoutes } from "@utils/routes";
-import { loginUser } from "@api/auth";
-import { Status, TOKEN_KEY } from "@utils/constants";
+import { Status } from "@utils/constants";
 import messages from "@utils/messages";
 
 const { Title } = Typography;
@@ -24,18 +29,19 @@ interface LoginPageProps {
 }
 
 const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
+  const navigate = useNavigate();
+  const { handleLogin } = useAuth();
+
   const [form] = Form.useForm<IAuthLogin>();
   const [messageApi, contextHolder] = message.useMessage();
-  const navigate = useNavigate();
 
   const onFinish = async (values: IAuthLogin) => {
     try {
       const response = await loginUser(values);
       if (response.status === Status.Success) {
         const data: IAuthLoginResponse = response.data;
-        window.localStorage.setItem(TOKEN_KEY, data.accessToken);
+        handleLogin(data.accessToken);
         messageApi.success(messages.api.success.logged(messages.labels.user));
-        navigate(AppRoutes.DASHBOARD.path);
       } else {
         messageApi.error(messages.api.failure.default);
       }

@@ -1,5 +1,8 @@
 import { Button, Flex } from "antd";
 
+// Hooks
+import { useAuth } from "@hooks/useAuth";
+
 // Utils
 import { RoutePaths, RouteTitles } from "@utils/routes";
 
@@ -9,33 +12,40 @@ import ComingSoon from "@components/utils/ComingSoon";
 interface MenuItem {
   title: RouteTitles;
   route: RoutePaths;
+  hidden: boolean;
 }
 
-const apps: MenuItem[] = [
-  {
-    title: RouteTitles.LOGIN,
-    route: RoutePaths.LOGIN,
-  },
-  {
-    title: RouteTitles.DASHBOARD,
-    route: RoutePaths.DASHBOARD,
-  },
-  {
-    title: RouteTitles.ECOMMERCE,
-    route: RoutePaths.ECOMMERCE,
-  },
-];
-
 const LandingPage = () => {
+  const { isAuthenticated } = useAuth();
+
+  const apps: MenuItem[] = [
+    {
+      title: RouteTitles.LOGIN,
+      route: RoutePaths.LOGIN,
+      hidden: isAuthenticated,
+    },
+    {
+      title: RouteTitles.DASHBOARD,
+      route: RoutePaths.DASHBOARD,
+      hidden: !isAuthenticated,
+    },
+    {
+      title: RouteTitles.ECOMMERCE,
+      route: RoutePaths.ECOMMERCE,
+      hidden: !isAuthenticated,
+    },
+  ];
   return (
-    <Flex gap="small" vertical>
+    <Flex gap="small" vertical style={{ paddingBlock: 12, paddingInline: 16 }}>
       <ComingSoon page="Landing Page" />
       <Flex gap="small">
         {apps.map((app) => {
           return (
-            <Button key={app.route} href={app.route}>
-              {app.title}
-            </Button>
+            !app.hidden && (
+              <Button key={app.route} href={app.route}>
+                {app.title}
+              </Button>
+            )
           );
         })}
       </Flex>
