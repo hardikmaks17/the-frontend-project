@@ -1,0 +1,157 @@
+.LoginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  .FormContainer {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .LoginCard {
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: none;
+    overflow: hidden;
+  }
+  .LoginHeader {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .LoginTitle {
+    color: #1f2937;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .LoginSubtitle {
+    color: #6b7280;
+    margin: 0;
+    font-size: 14px;
+  }
+  .LoginForm {
+    margin-bottom: 0;
+  }
+  .ForgotPasswordContainer {
+    text-align: right;
+    margin-bottom: 24px;
+  }
+  .LoginButtonContainer {
+    margin-bottom: 24px;
+  }
+  .SignupContainer {
+    text-align: center;
+    margin-top: 16px;
+  }
+  .SignupText {
+    color: #6b7280;
+    font-size: 14px;
+  }
+}
+
+.SignupPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+
+  .FormContainer {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  .SignupCard {
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: none;
+    overflow: hidden;
+  }
+  .SignupHeader {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .SignupTitle {
+    color: #1f2937;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .SignupSubtitle {
+    color: #6b7280;
+    margin: 0;
+    font-size: 14px;
+  }
+  .SignupForm {
+    margin-bottom: 0;
+  }
+  .SignupButtonContainer {
+    margin-bottom: 24px;
+    margin-top: 32px;
+  }
+  .LoginContainer {
+    text-align: center;
+    margin-top: 16px;
+  }
+  .LoginText {
+    color: #6b7280;
+    font-size: 14px;
+  }
+}
+
+.ForgotPasswordPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  .FormContainer {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .ForgotPasswordCard {
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: none;
+    overflow: hidden;
+  }
+  .ForgotPasswordHeader {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .ForgotPasswordTitle {
+    color: #1f2937;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .ForgotPasswordSubtitle {
+    color: #6b7280;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .ForgotPasswordForm {
+    margin-bottom: 0;
+  }
+  .ResetButtonContainer {
+    margin-bottom: 24px;
+    margin-top: 32px;
+  }
+  .BackToLoginContainer {
+    text-align: center;
+    margin-top: 16px;
+  }
+  .SuccessAlert {
+    margin-bottom: 32px;
+    border-radius: 8px;
+  }
+  .ActionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+}

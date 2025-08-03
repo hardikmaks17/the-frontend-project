@@ -12,4 +12,7 @@ export enum EndPoints {
   ProductsSearch = "/products/search",
   Carts = "/carts",
   CartsAdd = "/carts/add",
+  Auth = "/auth",
+  AuthLogin = "/auth/login",
+  AuthSignup = "/users/add",
 }
