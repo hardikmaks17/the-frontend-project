@@ -1,15 +1,11 @@
-import { Button, Flex, Layout } from "antd";
+import { Flex, Layout } from "antd";
 import { Link } from "react-router-dom";
-
-// Hooks
-import { useAuth } from "@hooks/useAuth";
 
 // Utils
 import { AppRoutes } from "@utils/routes";
+import ProfileMenu from "@components/utils/ProfileMenu";
 
 const AdminHeader = () => {
-  const { handleLogout } = useAuth();
-
   return (
     <Layout.Header style={{ paddingInline: 16 }}>
       <Flex align="center" justify="space-between">
@@ -19,10 +15,8 @@ const AdminHeader = () => {
             {AppRoutes.SETTINGS_PROFILE.title}
           </Link>
         </Flex>
-        <Flex gap="middle">
-          <Button variant="filled" color="red" onClick={handleLogout}>
-            Logout
-          </Button>
+        <Flex align="center" gap="middle">
+          <ProfileMenu />
         </Flex>
       </Flex>
     </Layout.Header>

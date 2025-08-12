@@ -17,7 +17,8 @@
       "@components/*": ["components/*"],
       "@utils/*": ["utils/*"],
       "@api/*": ["api/*"],
-      "@tabs/*": ["tabs/*"]
+      "@tabs/*": ["tabs/*"],
+      "@redux/*": ["redux/*"]
     }
   }
 }

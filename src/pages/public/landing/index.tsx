@@ -1,4 +1,5 @@
-import { Button, Flex } from "antd";
+import { Flex } from "antd";
+import { Link } from "react-router-dom";
 
 // Hooks
 import { useAuth } from "@hooks/useAuth";
@@ -42,9 +43,9 @@ const LandingPage = () => {
         {apps.map((app) => {
           return (
             !app.hidden && (
-              <Button key={app.route} href={app.route}>
+              <Link key={app.route} to={app.route}>
                 {app.title}
-              </Button>
+              </Link>
             )
           );
         })}

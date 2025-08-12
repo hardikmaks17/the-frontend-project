@@ -2,6 +2,7 @@ import React from "react";
 import { Form, Input, Button, Typography, Card, message } from "antd";
 import { LockOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import axios from "axios";
 
 // Types
@@ -21,7 +22,8 @@ import { AppRoutes } from "@utils/routes";
 import { Status } from "@utils/constants";
 import messages from "@utils/messages";
 
-const { Title } = Typography;
+// Redux
+import { userDetails } from "@redux/features/profileSlice";
 
 interface LoginPageProps {
   onSignupClick?: () => void;
@@ -30,6 +32,7 @@ interface LoginPageProps {
 
 const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { handleLogin } = useAuth();
 
   const [form] = Form.useForm<IAuthLogin>();
@@ -41,6 +44,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
       if (response.status === Status.Success) {
         const data: IAuthLoginResponse = response.data;
         handleLogin(data.accessToken);
+        dispatch(userDetails(data));
         messageApi.success(messages.api.success.logged(messages.labels.user));
       } else {
         messageApi.error(messages.api.failure.default);
@@ -71,9 +75,9 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
       <div className="FormContainer">
         <Card className="LoginCard">
           <div className="LoginHeader">
-            <Title level={2} className="LoginTitle">
+            <Typography.Title level={2} className="LoginTitle">
               Welcome Back
-            </Title>
+            </Typography.Title>
             <p className="LoginSubtitle">Please sign in to your account</p>
           </div>
           <Form
