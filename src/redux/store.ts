@@ -13,7 +13,6 @@ import {
 
 // Redux
 import profileSlice from "@redux/reducers/profileReducer";
-import { loggerMiddleware } from "@redux/middleware/loggerMiddleware";
 
 // Utils
 import { TOKEN_KEY } from "@utils/constants";
@@ -37,7 +36,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(loggerMiddleware),
+    }),
 });
 
 export const persistor = persistStore(store);
