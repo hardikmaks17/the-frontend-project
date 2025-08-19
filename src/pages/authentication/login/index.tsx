@@ -8,7 +8,7 @@ import axios from "axios";
 import type { IAuthLogin, IAuthLoginResponse } from "types/api/auth";
 
 // Hooks
-import { useAuth } from "@hooks/useAuth";
+import { useAuth } from "@hooks/index";
 
 // Apis
 import { loginUser } from "@api/auth";

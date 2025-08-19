@@ -2,7 +2,7 @@ import { Button, Flex } from "antd";
 import { useNavigate } from "react-router-dom";
 
 // Hooks
-import { useAuth } from "@hooks/useAuth";
+import { useAuth } from "@hooks/index";
 
 // Utils
 import { RoutePaths, RouteTitles } from "@utils/routes";

@@ -1,10 +1,11 @@
 import { useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 // Types
 import type { IAuthLoginResponse } from "types/api/auth";
-import type { RootState } from "store";
+
+// Hooks
+import { useAppDispatch, useAppSelector } from "@hooks/index";
 
 // Redux
 import { logout, login } from "@redux/features/profileSlice";
@@ -19,11 +20,11 @@ interface IUseAuthReturn {
   handleLogout: () => void;
 }
 
-export const useAuth = (): IUseAuthReturn => {
+const useAuth = (): IUseAuthReturn => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const profile = useSelector((state: RootState) => state.profile);
+  const profile = useAppSelector((state) => state.profile);
   const token = profile.accessToken || null;
   const isAuthenticated = !!token;
 
@@ -42,3 +43,5 @@ export const useAuth = (): IUseAuthReturn => {
 
   return { token, isAuthenticated, handleLogin, handleLogout };
 };
+
+export default useAuth;
