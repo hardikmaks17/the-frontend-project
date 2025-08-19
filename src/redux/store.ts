@@ -12,7 +12,7 @@ import {
 } from "redux-persist";
 
 // Redux
-import profileSlice from "@redux/features/profileSlice";
+import profileSlice from "@redux/reducers/profileReducer";
 import { loggerMiddleware } from "@redux/middleware/loggerMiddleware";
 
 // Utils

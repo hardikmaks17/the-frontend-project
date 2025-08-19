@@ -3,11 +3,13 @@ import { ConfigProvider } from "antd";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
+// Redux
+import { persistor, store } from "@redux/store";
+
 // Utils
 import customTheme from "@utils/theme";
 import { AppRoutes } from "@routes/AppRoutes";
 import { routes } from "@routes/config";
-import { store, persistor } from "./store";
 
 // Assets
 import "@assets/scss/main.scss";

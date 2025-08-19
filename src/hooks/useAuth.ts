@@ -8,7 +8,7 @@ import type { IAuthLoginResponse } from "types/api/auth";
 import { useAppDispatch, useAppSelector } from "@hooks/index";
 
 // Redux
-import { logout, login } from "@redux/features/profileSlice";
+import { logout, login } from "@redux/reducers/profileReducer";
 
 // Utils
 import { RoutePaths } from "@utils/routes";
