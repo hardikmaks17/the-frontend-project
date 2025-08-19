@@ -1,18 +1,14 @@
 import { Avatar, Button, Popover, Space, Typography } from "antd";
-import { useSelector } from "react-redux";
-
-// Types
-import type { RootState } from "store";
 
 // Hooks
-import { useAuth } from "@hooks/useAuth";
+import { useAppSelector, useAuth } from "@hooks/index";
 
 // Assets
 import { UserOutlined } from "@ant-design/icons";
 
 const ProfileMenu = () => {
   const { handleLogout } = useAuth();
-  const profile = useSelector((state: RootState) => state.profile);
+  const profile = useAppSelector((state) => state.profile);
   const avatarUrl = profile.image;
 
   const popoverContent = (
