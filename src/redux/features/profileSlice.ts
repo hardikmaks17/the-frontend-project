@@ -20,12 +20,15 @@ export const profileSlice = createSlice({
   name: "profile",
   initialState,
   reducers: {
-    userDetails: (_state, action: PayloadAction<IAuthLoginResponse>) => {
+    login: (_state, action: PayloadAction<IAuthLoginResponse>) => {
       return action.payload;
+    },
+    logout: () => {
+      return initialState;
     },
   },
 });
 
-export const { userDetails } = profileSlice.actions;
+export const { login, logout } = profileSlice.actions;
 
 export default profileSlice.reducer;
