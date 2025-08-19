@@ -1,51 +1,47 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
+// Types
+import type { IAuthLoginResponse } from "types/api/auth";
+
+// Hooks
+import { useAppDispatch, useAppSelector } from "@hooks/index";
+
+// Redux
+import { logout, login } from "@redux/reducers/profileReducer";
+
 // Utils
-import { TOKEN_KEY } from "@utils/constants";
 import { RoutePaths } from "@utils/routes";
-import { getAuthToken } from "@utils/auth";
 
 interface IUseAuthReturn {
   token: string | null;
   isAuthenticated: boolean;
-  handleLogin: (newToken: string) => void;
+  handleLogin: (data: IAuthLoginResponse) => void;
   handleLogout: () => void;
 }
 
-export const useAuth = (): IUseAuthReturn => {
+const useAuth = (): IUseAuthReturn => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
-  const [token, setToken] = useState<string | null>(() => {
-    return typeof window !== "undefined" ? getAuthToken() : null;
-  });
+  const profile = useAppSelector((state) => state.profile);
+  const token = profile.accessToken || null;
+  const isAuthenticated = !!token;
 
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(!!token);
-
-  const handleLogin = useCallback((newToken: string) => {
-    window.localStorage.setItem(TOKEN_KEY, newToken);
-    setToken(newToken);
-    setIsAuthenticated(true);
-    navigate(RoutePaths.INDEX);
-  }, []);
+  const handleLogin = useCallback(
+    (data: IAuthLoginResponse) => {
+      dispatch(login(data));
+      navigate(RoutePaths.INDEX);
+    },
+    [dispatch, navigate],
+  );
 
   const handleLogout = useCallback(() => {
-    window.localStorage.removeItem(TOKEN_KEY);
-    setToken(null);
-    setIsAuthenticated(false);
+    dispatch(logout());
     navigate(RoutePaths.INDEX);
-  }, [navigate]);
-
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const storedToken = getAuthToken();
-      setToken(storedToken);
-      setIsAuthenticated(!!storedToken);
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
+  }, [dispatch, navigate]);
 
   return { token, isAuthenticated, handleLogin, handleLogout };
 };
+
+export default useAuth;

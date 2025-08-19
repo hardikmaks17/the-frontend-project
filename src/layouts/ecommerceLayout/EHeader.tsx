@@ -1,18 +1,17 @@
 import { RoutePaths } from "@utils/routes";
 import { Button, Flex, Image, Layout } from "antd";
 import { useLocation, useNavigate } from "react-router-dom";
-
-// Hooks
-import { useAuth } from "@hooks/useAuth";
+import { Link } from "react-router-dom";
 
 // Assets
 import { ArrowLeftOutlined } from "@ant-design/icons";
-import { Link } from "react-router-dom";
+
+// Components
+import ProfileMenu from "@components/utils/ProfileMenu";
 
 const EHeader = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { handleLogout } = useAuth();
 
   const isShopPage = location.pathname === RoutePaths.ECOMMERCE;
 
@@ -48,11 +47,9 @@ const EHeader = () => {
             </Button>
           )}
         </Flex>
-        <Flex gap="middle">
+        <Flex align="center" gap="middle">
           <Button onClick={handleCartNavigation}>Cart</Button>
-          <Button variant="filled" color="red" onClick={handleLogout}>
-            Logout
-          </Button>
+          <ProfileMenu />
         </Flex>
       </Flex>
     </Layout.Header>

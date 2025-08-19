@@ -18,6 +18,7 @@ export default defineConfig({
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@api": path.resolve(__dirname, "./src/api"),
       "@tabs": path.resolve(__dirname, "./src/tabs"),
+      "@redux": path.resolve(__dirname, "./src/redux"),
     },
   },
 });

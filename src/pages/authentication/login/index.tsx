@@ -8,7 +8,7 @@ import axios from "axios";
 import type { IAuthLogin, IAuthLoginResponse } from "types/api/auth";
 
 // Hooks
-import { useAuth } from "@hooks/useAuth";
+import { useAuth } from "@hooks/index";
 
 // Apis
 import { loginUser } from "@api/auth";
@@ -20,8 +20,6 @@ import "@assets/scss/auth.scss";
 import { AppRoutes } from "@utils/routes";
 import { Status } from "@utils/constants";
 import messages from "@utils/messages";
-
-const { Title } = Typography;
 
 interface LoginPageProps {
   onSignupClick?: () => void;
@@ -40,7 +38,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
       const response = await loginUser(values);
       if (response.status === Status.Success) {
         const data: IAuthLoginResponse = response.data;
-        handleLogin(data.accessToken);
+        handleLogin(data);
         messageApi.success(messages.api.success.logged(messages.labels.user));
       } else {
         messageApi.error(messages.api.failure.default);
@@ -71,9 +69,9 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSignupClick }) => {
       <div className="FormContainer">
         <Card className="LoginCard">
           <div className="LoginHeader">
-            <Title level={2} className="LoginTitle">
+            <Typography.Title level={2} className="LoginTitle">
               Welcome Back
-            </Title>
+            </Typography.Title>
             <p className="LoginSubtitle">Please sign in to your account</p>
           </div>
           <Form

@@ -4,7 +4,7 @@ import { Navigate } from "react-router-dom";
 import type { IRouteGuard } from "types/index";
 
 // Hooks
-import { useAuth } from "@hooks/useAuth";
+import { useAuth } from "@hooks/index";
 
 // Utils
 import { RoutePaths } from "@utils/routes";
