@@ -1,4 +1,5 @@
 import { Button, Flex } from "antd";
+import { useNavigate } from "react-router-dom";
 
 // Hooks
 import { useAuth } from "@hooks/useAuth";
@@ -16,6 +17,7 @@ interface MenuItem {
 }
 
 const LandingPage = () => {
+  const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
   const apps: MenuItem[] = [
@@ -35,6 +37,11 @@ const LandingPage = () => {
       hidden: !isAuthenticated,
     },
   ];
+
+  const handleButtonClick = (path: RoutePaths) => {
+    navigate(path);
+  };
+
   return (
     <Flex gap="small" vertical style={{ paddingBlock: 12, paddingInline: 16 }}>
       <ComingSoon page="Landing Page" />
@@ -42,7 +49,10 @@ const LandingPage = () => {
         {apps.map((app) => {
           return (
             !app.hidden && (
-              <Button key={app.route} href={app.route}>
+              <Button
+                key={app.route}
+                onClick={() => handleButtonClick(app.route)}
+              >
                 {app.title}
               </Button>
             )
