@@ -12,6 +12,7 @@ import {
   AdminProfileSettingsPage,
   AdminQuotesPage,
   AdminTodosPage,
+  AdminUsersPage,
 } from "@routes/lazyComponents/admin";
 
 export const adminRoutes: IRouteConfig[] = [
@@ -40,6 +41,13 @@ export const adminRoutes: IRouteConfig[] = [
     path: AppRoutes.TODOS.path,
     title: AppRoutes.TODOS.title,
     component: AdminTodosPage,
+    layout: AdminLayout,
+    guard: AuthGuard,
+  },
+  {
+    path: AppRoutes.USERS.path,
+    title: AppRoutes.USERS.title,
+    component: AdminUsersPage,
     layout: AdminLayout,
     guard: AuthGuard,
   },

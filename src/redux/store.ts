@@ -12,13 +12,15 @@ import {
 } from "redux-persist";
 
 // Redux
-import profileSlice from "@redux/reducers/profileReducer";
+import profileReducer from "@redux/reducers/profileReducer";
+import usersReducer from "@redux/reducers/usersReducer";
 
 // Utils
 import { TOKEN_KEY } from "@utils/constants";
 
 const rootReducer = combineReducers({
-  profile: profileSlice,
+  profile: profileReducer,
+  users: usersReducer,
 });
 
 const persistConfig = {
