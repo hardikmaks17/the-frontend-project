@@ -6,6 +6,7 @@ export enum EndPoints {
   TodosUser = "/todos/user",
   TodosAdd = "/todos/add",
   TodosRandom = "/todos/random",
+  Users = "/users",
   Products = "/products",
   ProductsCategoryList = "/products/category-list",
   ProductsByCategory = "/products/category",

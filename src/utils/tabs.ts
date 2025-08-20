@@ -15,3 +15,7 @@ export const TODOS_TABS = {
   LIMIT_AND_SKIP: { key: "8", label: "Custom Pagination" },
   PLAYGROUND: { key: "9", label: "Playground" },
 } as const;
+
+export const USERS_TABS = {
+  GET_ALL: { key: "1", label: "Get All" },
+} as const;
