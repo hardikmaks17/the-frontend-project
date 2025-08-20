@@ -6,7 +6,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
 
 // Assets
-import { DashboardOutlined, PlusCircleOutlined } from "@ant-design/icons";
+import {
+  DashboardOutlined,
+  PlusCircleOutlined,
+  UserOutlined,
+} from "@ant-design/icons";
 
 // Utils
 import { AppRoutes } from "@utils/routes";
@@ -23,6 +27,11 @@ const items: MenuItem[] = [
     key: AppRoutes.TODOS.path,
     label: AppRoutes.TODOS.title,
     icon: <PlusCircleOutlined />,
+  },
+  {
+    key: AppRoutes.USERS.path,
+    label: AppRoutes.USERS.title,
+    icon: <UserOutlined />,
   },
 ];
 
